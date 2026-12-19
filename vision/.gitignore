@@ -1,0 +1,8 @@
+.venv/
+models/
+photos/
+output/
+outputs/
+__pycache__/
+.pytest_cache/
+*.py[cod]

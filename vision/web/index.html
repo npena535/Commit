@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
+    <title>Commit · PC prototype</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/app.css" />
+  </head>
+  <body>
+    <div class="desk">
+      <div class="device" id="device">
+        <!-- Scan -->
+        <section class="screen screen-scan" id="screen-scan" aria-label="Scan">
+          <header class="scan-top"><span class="wordmark">Commit</span></header>
+          <div class="viewfinder" id="viewfinder">
+            <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+            <img id="scanPreview" alt="" hidden />
+            <div class="frame" id="frameBox" hidden>
+              <button class="frame-handle tl" type="button" data-corner="tl" aria-label="Top-left corner of the frame. Arrow keys move it."></button>
+              <button class="frame-handle tr" type="button" data-corner="tr" aria-label="Top-right corner of the frame. Arrow keys move it."></button>
+              <button class="frame-handle bl" type="button" data-corner="bl" aria-label="Bottom-left corner of the frame. Arrow keys move it."></button>
+              <button class="frame-handle br" type="button" data-corner="br" aria-label="Bottom-right corner of the frame. Arrow keys move it."></button>
+            </div>
+            <p class="viewfinder-hint" id="viewfinderHint">Drop a wall photo here<br /><span>or press the shutter to choose one</span></p>
+            <div class="scan-status" id="progress" hidden>
+              <p id="progressLabel" role="status">Finding holds…</p>
+              <button class="pill pill-dark" id="cancelAnalysis" type="button">Cancel</button>
+              <button class="link-button light" id="progressManual" type="button" hidden>Mark holds myself</button>
+            </div>
+            <div class="scan-status" id="stall" hidden>
+              <p id="stallMessage" role="alert"></p>
+              <button class="button button-light" id="retryAnalysis" type="button">Try again</button>
+              <button class="link-button light" id="stallManual" type="button">Mark holds myself</button>
+            </div>
+          </div>
+          <p class="scan-prompt" id="scanPrompt">Fit the start and finish in frame</p>
+          <div class="frame-controls" id="frameControls" hidden>
+            <button class="button button-primary" id="analyseFrame" type="button">Find holds in this area</button>
+            <div class="frame-links">
+              <button class="link-button light" id="frameWhole" type="button">Use whole photo</button>
+              <button class="link-button light" id="frameCancel" type="button">Cancel</button>
+            </div>
+          </div>
+          <div class="scan-controls" id="scanControls">
+            <button class="side-control" id="photosButton" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" /><path d="m3 16 5-5 4 4 3-3 6 6" /><circle cx="16" cy="9" r="1.6" /></svg>
+              <span>Photos</span>
+            </button>
+            <button class="shutter" id="shutterButton" type="button" aria-label="Choose a wall photo"><span></span></button>
+            <button class="side-control" id="projectsButton" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12" /><circle cx="4" cy="6" r="1" /><circle cx="4" cy="12" r="1" /><circle cx="4" cy="18" r="1" /></svg>
+              <span>Projects</span>
+            </button>
+          </div>
+          <button class="sample-link" id="sampleButton" type="button">Try a sample wall <span>· synthetic, not a photo</span></button>
+          <input id="photoInput" type="file" accept="image/jpeg,image/png,image/webp" hidden />
+        </section>
+
+        <!-- Pick a problem -->
+        <section class="screen screen-wall" id="screen-pick" aria-label="Pick a problem" hidden>
+          <div class="topbar">
+            <button class="icon-button" id="pickBack" type="button" aria-label="Back to scan">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7" /></svg>
+            </button>
+            <span class="sample-tag" id="pickSampleTag" hidden>Sample · synthetic</span>
+            <span class="topbar-spacer"></span>
+          </div>
+          <div class="wall" id="pickWall"></div>
+          <section class="sheet">
+            <h2 class="heading">Which one are you climbing?</h2>
+            <p class="detail" id="pickDetail">Tap any hold, or choose below.</p>
+            <div class="chips" id="problemChips" role="listbox" aria-label="Proposed problems"></div>
+            <p class="note" id="pickNote" hidden></p>
+            <button class="button button-primary" id="checkHoldsButton" type="button" disabled>Check holds</button>
+            <button class="link-button" id="pickManual" type="button">Mark holds myself</button>
+          </section>
+        </section>
+
+        <!-- Check holds -->
+        <section class="screen screen-wall" id="screen-check" aria-label="Check holds" hidden>
+          <div class="topbar">
+            <button class="icon-button" id="checkBack" type="button" aria-label="Back">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7" /></svg>
+            </button>
+            <span class="topbar-spacer"></span>
+            <button class="pill pill-dark" id="undoButton" type="button" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5" /><path d="M4 9h11a5 5 0 0 1 0 10h-3" /></svg>
+              Undo
+            </button>
+          </div>
+          <div class="wall" id="checkWall"></div>
+          <section class="sheet sheet-check" id="checkSheet">
+            <button class="sheet-handle" id="sheetHandle" type="button" aria-expanded="false" aria-label="Show wall type and hold list"></button>
+            <div class="sheet-row">
+              <div>
+                <h2 class="heading" id="selectedCount">0 holds selected</h2>
+                <p class="detail" id="checkHint">Tap to add or remove</p>
+              </div>
+              <button class="pill" id="addHoldButton" type="button" aria-pressed="false">+ Add hold</button>
+            </div>
+            <div class="segmented" role="radiogroup" aria-label="What a tap does">
+              <button type="button" role="radio" data-mode="holds" aria-checked="true">Holds</button>
+              <button type="button" role="radio" data-mode="start" aria-checked="false">Start <b>S</b></button>
+              <button type="button" role="radio" data-mode="finish" aria-checked="false">Finish <b>F</b></button>
+            </div>
+            <p class="note" id="checkNote" hidden></p>
+            <div class="sheet-more" id="sheetMore">
+              <h3 class="label">Wall</h3>
+              <div class="chips wrap" id="wallStyle" role="radiogroup" aria-label="Wall style"></div>
+              <h3 class="label">Selected holds</h3>
+              <ol class="hold-list" id="holdList"></ol>
+            </div>
+            <button class="button button-primary" id="saveButton" type="button">Save problem</button>
+          </section>
+        </section>
+
+        <!-- Project -->
+        <section class="screen screen-wall" id="screen-project" aria-label="Project" hidden>
+          <div class="topbar">
+            <button class="icon-button" id="projectBack" type="button" aria-label="Back to projects">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7" /></svg>
+            </button>
+            <span class="sample-tag" id="projectSampleTag" hidden>Sample · synthetic</span>
+            <span class="topbar-spacer"></span>
+          </div>
+          <div class="wall" id="projectWall"></div>
+          <section class="sheet">
+            <label class="visually-hidden" for="projectName">Project name</label>
+            <input class="display-input" id="projectName" maxlength="60" />
+            <p class="detail" id="projectLine"></p>
+            <div class="segmented" role="radiogroup" aria-label="Status" id="statusControl">
+              <button type="button" role="radio" data-status="trying" aria-checked="true">Trying</button>
+              <button type="button" role="radio" data-status="sent" aria-checked="false">Sent</button>
+            </div>
+            <button class="button button-secondary" id="showBetaButton" type="button">Show beta</button>
+            <div class="button-row">
+              <button class="button button-secondary" id="editHoldsButton" type="button">Edit holds</button>
+              <button class="button button-secondary" id="exportProjectButton" type="button">Export JSON</button>
+            </div>
+            <button class="link-button danger" id="deleteProjectButton" type="button">Delete project</button>
+          </section>
+        </section>
+
+        <!-- Beta: one move at a time, only after "Show beta" -->
+        <section class="screen screen-wall" id="screen-beta" aria-label="Suggested beta" hidden>
+          <div class="topbar">
+            <button class="icon-button" id="betaBack" type="button" aria-label="Hide beta">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7" /></svg>
+            </button>
+            <span class="sample-tag" id="betaTag">Suggested beta</span>
+            <span class="topbar-spacer"></span>
+          </div>
+          <div class="wall" id="betaWall"></div>
+          <section class="sheet sheet-beta">
+            <div class="beta-step" id="betaStep" aria-live="polite">
+              <p class="detail" id="betaKicker">A guess from hold positions. Test it and keep what works.</p>
+              <h2 class="heading" id="betaTitle">Start position</h2>
+              <p class="body" id="betaText"></p>
+            </div>
+            <p class="note" id="betaCue" hidden></p>
+            <div class="beta-controls" id="betaControls">
+              <button class="button button-secondary" id="betaPrev" type="button">Back</button>
+              <button class="button button-secondary beta-play" id="betaPlay" type="button" aria-label="Play the moves" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="M8 5v14l11-7z" /><path class="pause" d="M7 5h4v14H7zM13 5h4v14h-4z" /></svg>
+              </button>
+              <button class="button button-primary" id="betaNext" type="button">Next</button>
+            </div>
+            <p class="legend" aria-hidden="true"><b>LH</b><b>RH</b> left and right hand <b class="foot">LF</b><b class="foot">RF</b> feet <b class="move">1</b> this move</p>
+            <div class="beta-links">
+              <button class="link-button" id="betaAnother" type="button">Another option</button>
+              <button class="link-button" id="betaEdit" type="button" hidden>Edit holds</button>
+              <button class="link-button" id="betaHide" type="button">Hide beta</button>
+            </div>
+          </section>
+        </section>
+
+        <!-- Projects -->
+        <section class="screen screen-list" id="screen-projects" aria-label="Projects" hidden>
+          <div class="topbar topbar-light">
+            <button class="icon-button" id="projectsBack" type="button" aria-label="Back to scan">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7" /></svg>
+            </button>
+            <span class="topbar-spacer"></span>
+          </div>
+          <h1 class="display list-title">Projects</h1>
+          <ul class="project-list" id="projectList"></ul>
+          <p class="empty" id="projectsEmpty" hidden>No saved problems yet. Scan a wall to start one.</p>
+        </section>
+
+        <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+      </div>
+
+      <aside class="inspector" aria-label="Developer inspector">
+        <header>
+          <h2>Developer</h2>
+          <p>Not part of the app. Runs on this PC only; photos are analysed in memory.</p>
+        </header>
+        <section>
+          <h3>Detection</h3>
+          <label>Detector <select id="detectorSelect"></select></label>
+          <label>Sensitivity
+            <select id="sensitivitySelect"><option>low</option><option selected>medium</option><option>high</option></select>
+          </label>
+          <label class="file-label">Detections JSON <input id="detectionsInput" type="file" accept="application/json,.json" /></label>
+          <button class="inspector-button" id="rerunButton" type="button" disabled>Re-run on current photo</button>
+        </section>
+        <section>
+          <h3>Last analysis</h3>
+          <dl class="stats" id="stats"><dt>Photo</dt><dd>—</dd></dl>
+          <ul class="warnings" id="warnings"></ul>
+        </section>
+        <section>
+          <h3>Overlay</h3>
+          <label class="check"><input type="checkbox" id="showIds" /> Hold IDs</label>
+          <label class="check"><input type="checkbox" id="showAll" /> Every detection while checking</label>
+        </section>
+        <section>
+          <h3>Inspect</h3>
+          <p class="hint">Tap a hold or choose a problem to see its record.</p>
+          <pre id="inspectJson">—</pre>
+        </section>
+        <section class="downloads">
+          <h3>Export</h3>
+          <button class="inspector-button" id="downloadAnalysis" type="button" disabled>Analysis JSON</button>
+          <button class="inspector-button" id="downloadAnnotated" type="button" disabled>Annotated PNG</button>
+          <button class="inspector-button" id="downloadReference" type="button" disabled>Reference for evaluate.py</button>
+        </section>
+      </aside>
+    </div>
+    <div id="bootError" role="alert" hidden
+      style="position:fixed;inset:0;z-index:100;overflow:auto;padding:24px;background:#000;color:#fff;font:16px/1.5 system-ui,sans-serif">
+      <div style="max-width:520px;margin:18vh auto 0">
+        <h1 style="margin:0 0 12px;font-size:24px">The prototype didn't start</h1>
+        <p id="bootErrorReason" style="margin:0 0 12px">This page has to be opened from the Commit server, not as a file or from another server.</p>
+        <p style="margin:0 0 8px">In Git Bash, from the project folder, run:</p>
+        <pre style="margin:0 0 12px;padding:12px;border-radius:14px;background:#1c1c1e;font-size:15px">./demo.sh</pre>
+        <p style="margin:0;color:#aaa">It picks a free port and opens the right address. If an older demo is still running in another terminal, stop it there with Ctrl+C.</p>
+      </div>
+    </div>
+    <script>
+      // Shown only when app.js never finishes loading: opened as a file, from another server, or by an old demo process.
+      setTimeout(function () {
+        if (!window.commitReady) document.getElementById("bootError").hidden = false;
+      }, 3000);
+    </script>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

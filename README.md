@@ -2,7 +2,17 @@
 
 An iPhone app for reading indoor bouldering problems and practising moves.
 
-This starter contains the product brief, visual system and first engineering assignment. The app and detection service still need implementation.
+This starter contains the product brief, visual system and first engineering assignment. The local vision prototype is in `vision/`; the mobile app still needs implementation.
+
+## Try the vision prototype on your PC
+
+In Git Bash, from the project folder:
+
+```bash
+./demo.sh
+```
+
+It sets up the Python environment if needed, starts the local server and opens the browser. Setup, the CLI, tests, results and limitations are in [vision/README.md](vision/README.md). The analysis contract shared with the future app is in [contracts/](contracts/README.md).
 
 ## Start with Claude Code
 

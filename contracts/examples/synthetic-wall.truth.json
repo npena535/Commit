@@ -1,0 +1,424 @@
+{
+  "description": "Synthetic ground truth. Pixel boxes in the upright image.",
+  "image_size": {
+    "width": 1200,
+    "height": 1500
+  },
+  "holds": [
+    {
+      "id": "gt-volume",
+      "route": "volume",
+      "bbox": [
+        760,
+        900,
+        880,
+        1120
+      ],
+      "is_volume": true
+    },
+    {
+      "id": "gt-purple-1",
+      "route": "purple",
+      "bbox": [
+        123.5,
+        1305.6,
+        192.5,
+        1357.2
+      ],
+      "is_volume": false
+    },
+    {
+      "id": "gt-purple-2",
+      "route": "purple",
+      "bbox": [
+        227.8,
+        1155.3,
+        283.3,
+        1206.0
+      ],
+      "is_volume": false
+    },
+    {
+      "id": "gt-purple-3",
+      "route": "purple",
+      "bbox": [
+        140.2,
+        984.2,
+        204.2,
+        1040.9
+      ],
+      "is_volume": false
+    },
+    {
+      "id": "gt-purple-4",
+      "route": "purple",
+      "bbox": [
+        263.1,
+        835.7,
+        317.5,
+        886.0
+      ],
+      "is_volume": false
+    },
+    {
+      "id": "gt-purple-5",
+      "route": "purple",
+      "bbox": [
+        178.3,
+        669.8,
+        242.2,
+        730.7
+      ],
+      "is_volume": false
+    },
+    {
+      "id": "gt-purple-6",
+      "route": "purple",
+      "bbox": [
+        301.2,
+        512.4,
+        362.3,
+        562.9
+      ],
+      "is_volume": false
+    },
+    {
+      "id": "gt-purple-7",
+      "route": "purple",
+      "bbox": [
+        217.3,
+        348.0,
+        288.9,
+        408.3
+      ],
+      "is_volume": false
+    },
+    {
+      "id": "gt-yellow-1",
+      "route": "yellow",
+      "bbox": [
+        527.3,
+        1322.3,
+        593.6,
+        1375.7
+      ],
+      "is_volume": false
+    },
+    {
+      "id": "gt-yellow-2",
+      "route": "yellow",
+      "bbox": [
+        615.2,
+        1172.1,
+        668.2,
+        1216.3
+      ],
+      "is_volume": false
+    },
+    {
+      "id": "gt-yellow-3",
+      "route": "yellow",
+      "bbox": [
+        506.4,
+        1001.5,
+        565.6,
+        1055.0
+      ],
+      "is_volume": false
+    },
+    {
+      "id": "gt-yellow-4",
+      "route": "yellow",
+      "bbox": [
+        628.0,
+        859.9,
+        677.9,
+        903.0
+      ],
+      "is_volume": false
+    },
+    {
+      "id": "gt-yellow-5",
+      "route": "yellow",
+      "bbox": [
+        545.4,
+        689.9,
+        617.0,
+        751.4
+      ],
+      "is_volume": false
+    },
+    {
+      "id": "gt-yellow-6",
+      "route": "yellow",
+      "bbox": [
+        568.2,
+        531.1,
+        642.3,
+        586.7
+      ],
+      "is_volume": false
+    },
+    {
+      "id": "gt-blue-1",
+      "route": "blue",
+      "bbox": [
+        898.6,
+        1296.1,
+        962.4,
+        1344.3
+      ],
+      "is_volume": false
+    },
+    {
+      "id": "gt-blue-2",
+      "route": "blue",
+      "bbox": [
+        979.1,
+        1139.0,
+        1043.3,
+        1181.9
+      ],
+      "is_volume": false
+    },
+    {
+      "id": "gt-blue-3",
+      "route": "blue",
+      "bbox": [
+        874.0,
+        970.5,
+        931.3,
+        1023.2
+      ],
+      "is_volume": false
+    },
+    {
+      "id": "gt-blue-4",
+      "route": "blue",
+      "bbox": [
+        1012.9,
+        813.3,
+        1067.5,
+        864.2
+      ],
+      "is_volume": false
+    },
+    {
+      "id": "gt-blue-5",
+      "route": "blue",
+      "bbox": [
+        913.6,
+        647.8,
+        985.8,
+        709.1
+      ],
+      "is_volume": false
+    },
+    {
+      "id": "gt-blue-6",
+      "route": "blue",
+      "bbox": [
+        998.8,
+        495.5,
+        1058.8,
+        544.6
+      ],
+      "is_volume": false
+    },
+    {
+      "id": "gt-blue-7",
+      "route": "blue",
+      "bbox": [
+        926.0,
+        326.7,
+        997.0,
+        396.1
+      ],
+      "is_volume": false
+    },
+    {
+      "id": "gt-red-left-1",
+      "route": "red-left",
+      "bbox": [
+        65.4,
+        539.8,
+        115.4,
+        577.2
+      ],
+      "is_volume": false
+    },
+    {
+      "id": "gt-red-left-2",
+      "route": "red-left",
+      "bbox": [
+        114.8,
+        397.9,
+        164.7,
+        444.1
+      ],
+      "is_volume": false
+    },
+    {
+      "id": "gt-red-left-3",
+      "route": "red-left",
+      "bbox": [
+        39.7,
+        252.5,
+        94.4,
+        305.0
+      ],
+      "is_volume": false
+    },
+    {
+      "id": "gt-red-left-4",
+      "route": "red-left",
+      "bbox": [
+        135.6,
+        119.8,
+        188.0,
+        178.0
+      ],
+      "is_volume": false
+    },
+    {
+      "id": "gt-red-right-1",
+      "route": "red-right",
+      "bbox": [
+        1081.9,
+        1079.0,
+        1135.8,
+        1120.9
+      ],
+      "is_volume": false
+    },
+    {
+      "id": "gt-red-right-2",
+      "route": "red-right",
+      "bbox": [
+        1121.2,
+        918.2,
+        1165.0,
+        960.0
+      ],
+      "is_volume": false
+    },
+    {
+      "id": "gt-red-right-3",
+      "route": "red-right",
+      "bbox": [
+        1058.1,
+        758.3,
+        1113.9,
+        807.1
+      ],
+      "is_volume": false
+    },
+    {
+      "id": "gt-black-1",
+      "route": "black",
+      "bbox": [
+        399.6,
+        1216.8,
+        463.1,
+        1266.4
+      ],
+      "is_volume": false
+    },
+    {
+      "id": "gt-black-2",
+      "route": "black",
+      "bbox": [
+        445.3,
+        1055.3,
+        496.8,
+        1104.0
+      ],
+      "is_volume": false
+    },
+    {
+      "id": "gt-black-3",
+      "route": "black",
+      "bbox": [
+        391.1,
+        897.1,
+        448.0,
+        946.9
+      ],
+      "is_volume": false
+    },
+    {
+      "id": "gt-black-4",
+      "route": "black",
+      "bbox": [
+        444.7,
+        747.1,
+        507.5,
+        800.3
+      ],
+      "is_volume": false
+    }
+  ],
+  "problems": [
+    {
+      "id": "purple",
+      "hold_ids": [
+        "gt-purple-1",
+        "gt-purple-2",
+        "gt-purple-3",
+        "gt-purple-4",
+        "gt-purple-5",
+        "gt-purple-6",
+        "gt-purple-7"
+      ]
+    },
+    {
+      "id": "yellow",
+      "hold_ids": [
+        "gt-yellow-1",
+        "gt-yellow-2",
+        "gt-yellow-3",
+        "gt-yellow-4",
+        "gt-yellow-5",
+        "gt-yellow-6"
+      ]
+    },
+    {
+      "id": "blue",
+      "hold_ids": [
+        "gt-blue-1",
+        "gt-blue-2",
+        "gt-blue-3",
+        "gt-blue-4",
+        "gt-blue-5",
+        "gt-blue-6",
+        "gt-blue-7"
+      ]
+    },
+    {
+      "id": "red-left",
+      "hold_ids": [
+        "gt-red-left-1",
+        "gt-red-left-2",
+        "gt-red-left-3",
+        "gt-red-left-4"
+      ]
+    },
+    {
+      "id": "red-right",
+      "hold_ids": [
+        "gt-red-right-1",
+        "gt-red-right-2",
+        "gt-red-right-3"
+      ]
+    },
+    {
+      "id": "black",
+      "hold_ids": [
+        "gt-black-1",
+        "gt-black-2",
+        "gt-black-3",
+        "gt-black-4"
+      ]
+    }
+  ]
+}

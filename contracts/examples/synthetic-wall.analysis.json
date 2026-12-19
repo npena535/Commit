@@ -1,0 +1,2892 @@
+{
+  "schema_version": "1.2",
+  "image": {
+    "width": 1200,
+    "height": 1500,
+    "orientation": "upright",
+    "coordinate_space": "normalized"
+  },
+  "region": null,
+  "model": {
+    "id": "classical-color",
+    "version": "1.0.0",
+    "kind": "heuristic",
+    "inference_performed_locally": true,
+    "score_semantics": "heuristic",
+    "license": "Project source; uses OpenCV (Apache-2.0) and NumPy (BSD-3-Clause)",
+    "source": "vision/detectors/classical.py",
+    "parameters": {
+      "sensitivity": "medium",
+      "chroma_threshold": 16.0,
+      "lightness_threshold": 88.0,
+      "min_area_fraction": 5e-05,
+      "max_area_fraction": 0.06,
+      "min_pixel_chroma": 18.0,
+      "background_window": 0.12,
+      "volume_area_fraction": 0.012,
+      "max_side": 1280
+    }
+  },
+  "holds": [
+    {
+      "id": "hold-001",
+      "bbox": {
+        "x": 0.112308,
+        "y": 0.078907,
+        "width": 0.044917,
+        "height": 0.03984
+      },
+      "polygon": [
+        [
+          0.130375,
+          0.0793
+        ],
+        [
+          0.11475,
+          0.090233
+        ],
+        [
+          0.112792,
+          0.0957
+        ],
+        [
+          0.11475,
+          0.112107
+        ],
+        [
+          0.11865,
+          0.115233
+        ],
+        [
+          0.127442,
+          0.11836
+        ],
+        [
+          0.146,
+          0.11836
+        ],
+        [
+          0.150875,
+          0.109767
+        ],
+        [
+          0.156742,
+          0.088673
+        ]
+      ],
+      "center": {
+        "x": 0.134767,
+        "y": 0.098827
+      },
+      "area": 0.00128735,
+      "color": {
+        "label": "red",
+        "neutral": false,
+        "rgb": [
+          214,
+          36,
+          40
+        ],
+        "hsv": [
+          179.1,
+          212.0,
+          214.0
+        ],
+        "hue_spread": 0.4,
+        "confidence": 0.742,
+        "sample_source": "mask",
+        "chalk_likely": false,
+        "background_contamination_likely": false
+      },
+      "detection_score": 0.99,
+      "is_volume": false,
+      "source": "detector",
+      "detector_class": "hue-179",
+      "flags": [],
+      "problem_ids": [
+        "problem-001"
+      ]
+    },
+    {
+      "id": "hold-002",
+      "bbox": {
+        "x": 0.0332,
+        "y": 0.167967,
+        "width": 0.046875,
+        "height": 0.03516
+      },
+      "polygon": [
+        [
+          0.040525,
+          0.173047
+        ],
+        [
+          0.0376,
+          0.175393
+        ],
+        [
+          0.0376,
+          0.18242
+        ],
+        [
+          0.033692,
+          0.188673
+        ],
+        [
+          0.033692,
+          0.19258
+        ],
+        [
+          0.040525,
+          0.199607
+        ],
+        [
+          0.051267,
+          0.201953
+        ],
+        [
+          0.069825,
+          0.202733
+        ],
+        [
+          0.07275,
+          0.200393
+        ],
+        [
+          0.078617,
+          0.186327
+        ],
+        [
+          0.078617,
+          0.18008
+        ],
+        [
+          0.064942,
+          0.16914
+        ],
+        [
+          0.055175,
+          0.16836
+        ]
+      ],
+      "center": {
+        "x": 0.056638,
+        "y": 0.185547
+      },
+      "area": 0.0012043,
+      "color": {
+        "label": "red",
+        "neutral": false,
+        "rgb": [
+          213,
+          36,
+          40
+        ],
+        "hsv": [
+          179.1,
+          212.0,
+          213.0
+        ],
+        "hue_spread": 0.4,
+        "confidence": 0.683,
+        "sample_source": "mask",
+        "chalk_likely": false,
+        "background_contamination_likely": false
+      },
+      "detection_score": 0.99,
+      "is_volume": false,
+      "source": "detector",
+      "detector_class": "hue-179",
+      "flags": [],
+      "problem_ids": [
+        "problem-001"
+      ]
+    },
+    {
+      "id": "hold-003",
+      "bbox": {
+        "x": 0.770508,
+        "y": 0.217967,
+        "width": 0.06055,
+        "height": 0.046093
+      },
+      "polygon": [
+        [
+          0.827633,
+          0.226173
+        ],
+        [
+          0.812992,
+          0.21992
+        ],
+        [
+          0.796383,
+          0.21836
+        ],
+        [
+          0.781742,
+          0.225393
+        ],
+        [
+          0.771,
+          0.233987
+        ],
+        [
+          0.773925,
+          0.246487
+        ],
+        [
+          0.780758,
+          0.25742
+        ],
+        [
+          0.793458,
+          0.263673
+        ],
+        [
+          0.81885,
+          0.253513
+        ],
+        [
+          0.82275,
+          0.250393
+        ],
+        [
+          0.830567,
+          0.23086
+        ]
+      ],
+      "center": {
+        "x": 0.800783,
+        "y": 0.241013
+      },
+      "area": 0.00187141,
+      "color": {
+        "label": "blue",
+        "neutral": false,
+        "rgb": [
+          38,
+          92,
+          206
+        ],
+        "hsv": [
+          110.0,
+          208.0,
+          206.0
+        ],
+        "hue_spread": 0.2,
+        "confidence": 0.781,
+        "sample_source": "mask",
+        "chalk_likely": false,
+        "background_contamination_likely": false
+      },
+      "detection_score": 0.99,
+      "is_volume": false,
+      "source": "detector",
+      "detector_class": "hue-110",
+      "flags": [],
+      "problem_ids": [
+        "problem-005"
+      ]
+    },
+    {
+      "id": "hold-004",
+      "bbox": {
+        "x": 0.180667,
+        "y": 0.232033,
+        "width": 0.059567,
+        "height": 0.03984
+      },
+      "polygon": [
+        [
+          0.187992,
+          0.2332
+        ],
+        [
+          0.18115,
+          0.246487
+        ],
+        [
+          0.18115,
+          0.260547
+        ],
+        [
+          0.187008,
+          0.2707
+        ],
+        [
+          0.224125,
+          0.271487
+        ],
+        [
+          0.233883,
+          0.264453
+        ],
+        [
+          0.23975,
+          0.248827
+        ],
+        [
+          0.232908,
+          0.238673
+        ],
+        [
+          0.223142,
+          0.2332
+        ]
+      ],
+      "center": {
+        "x": 0.21045,
+        "y": 0.251953
+      },
+      "area": 0.00192887,
+      "color": {
+        "label": "purple",
+        "neutral": false,
+        "rgb": [
+          122,
+          58,
+          168
+        ],
+        "hsv": [
+          137.1,
+          167.0,
+          168.0
+        ],
+        "hue_spread": 0.3,
+        "confidence": 0.799,
+        "sample_source": "mask",
+        "chalk_likely": false,
+        "background_contamination_likely": false
+      },
+      "detection_score": 0.99,
+      "is_volume": false,
+      "source": "detector",
+      "detector_class": "hue-137",
+      "flags": [],
+      "problem_ids": [
+        "problem-002"
+      ]
+    },
+    {
+      "id": "hold-005",
+      "bbox": {
+        "x": 0.094725,
+        "y": 0.264847,
+        "width": 0.042967,
+        "height": 0.031247
+      },
+      "polygon": [
+        [
+          0.111817,
+          0.265233
+        ],
+        [
+          0.101075,
+          0.271487
+        ],
+        [
+          0.095217,
+          0.283987
+        ],
+        [
+          0.099125,
+          0.289453
+        ],
+        [
+          0.105958,
+          0.29414
+        ],
+        [
+          0.110842,
+          0.2957
+        ],
+        [
+          0.127442,
+          0.2957
+        ],
+        [
+          0.136233,
+          0.289453
+        ],
+        [
+          0.137208,
+          0.273827
+        ],
+        [
+          0.1333,
+          0.26992
+        ]
+      ],
+      "center": {
+        "x": 0.116208,
+        "y": 0.28047
+      },
+      "area": 0.00098947,
+      "color": {
+        "label": "red",
+        "neutral": false,
+        "rgb": [
+          205,
+          36,
+          40
+        ],
+        "hsv": [
+          179.1,
+          212.0,
+          205.0
+        ],
+        "hue_spread": 0.4,
+        "confidence": 0.694,
+        "sample_source": "mask",
+        "chalk_likely": false,
+        "background_contamination_likely": false
+      },
+      "detection_score": 0.99,
+      "is_volume": false,
+      "source": "detector",
+      "detector_class": "hue-179",
+      "flags": [],
+      "problem_ids": [
+        "problem-001"
+      ]
+    },
+    {
+      "id": "hold-006",
+      "bbox": {
+        "x": 0.832033,
+        "y": 0.329687,
+        "width": 0.050783,
+        "height": 0.032813
+      },
+      "polygon": [
+        [
+          0.832517,
+          0.341013
+        ],
+        [
+          0.834475,
+          0.348047
+        ],
+        [
+          0.854,
+          0.362107
+        ],
+        [
+          0.863767,
+          0.361327
+        ],
+        [
+          0.880375,
+          0.35508
+        ],
+        [
+          0.879392,
+          0.34414
+        ],
+        [
+          0.882325,
+          0.341013
+        ],
+        [
+          0.88135,
+          0.338673
+        ],
+        [
+          0.86865,
+          0.3332
+        ],
+        [
+          0.844242,
+          0.33008
+        ]
+      ],
+      "center": {
+        "x": 0.857425,
+        "y": 0.346093
+      },
+      "area": 0.0011238,
+      "color": {
+        "label": "blue",
+        "neutral": false,
+        "rgb": [
+          38,
+          92,
+          206
+        ],
+        "hsv": [
+          110.0,
+          208.0,
+          206.0
+        ],
+        "hue_spread": 0.2,
+        "confidence": 0.741,
+        "sample_source": "mask",
+        "chalk_likely": false,
+        "background_contamination_likely": false
+      },
+      "detection_score": 0.981,
+      "is_volume": false,
+      "source": "detector",
+      "detector_class": "hue-110",
+      "flags": [],
+      "problem_ids": [
+        "problem-005"
+      ]
+    },
+    {
+      "id": "hold-007",
+      "bbox": {
+        "x": 0.250975,
+        "y": 0.341407,
+        "width": 0.050783,
+        "height": 0.033593
+      },
+      "polygon": [
+        [
+          0.301267,
+          0.358987
+        ],
+        [
+          0.286625,
+          0.348047
+        ],
+        [
+          0.27295,
+          0.3418
+        ],
+        [
+          0.259275,
+          0.347267
+        ],
+        [
+          0.251467,
+          0.3543
+        ],
+        [
+          0.251467,
+          0.363673
+        ],
+        [
+          0.259275,
+          0.373047
+        ],
+        [
+          0.266117,
+          0.374607
+        ],
+        [
+          0.279783,
+          0.373827
+        ],
+        [
+          0.293458,
+          0.36836
+        ],
+        [
+          0.300292,
+          0.362107
+        ]
+      ],
+      "center": {
+        "x": 0.276367,
+        "y": 0.358203
+      },
+      "area": 0.00112674,
+      "color": {
+        "label": "purple",
+        "neutral": false,
+        "rgb": [
+          122,
+          58,
+          168
+        ],
+        "hsv": [
+          137.2,
+          167.0,
+          168.0
+        ],
+        "hue_spread": 0.4,
+        "confidence": 0.724,
+        "sample_source": "mask",
+        "chalk_likely": false,
+        "background_contamination_likely": false
+      },
+      "detection_score": 0.99,
+      "is_volume": false,
+      "source": "detector",
+      "detector_class": "hue-137",
+      "flags": [],
+      "problem_ids": [
+        "problem-002"
+      ]
+    },
+    {
+      "id": "hold-008",
+      "bbox": {
+        "x": 0.474608,
+        "y": 0.353907,
+        "width": 0.061525,
+        "height": 0.03672
+      },
+      "polygon": [
+        [
+          0.4751,
+          0.375393
+        ],
+        [
+          0.476075,
+          0.378513
+        ],
+        [
+          0.501467,
+          0.390233
+        ],
+        [
+          0.515133,
+          0.390233
+        ],
+        [
+          0.533692,
+          0.387893
+        ],
+        [
+          0.535642,
+          0.386327
+        ],
+        [
+          0.532717,
+          0.3668
+        ],
+        [
+          0.529783,
+          0.362107
+        ],
+        [
+          0.512208,
+          0.35508
+        ],
+        [
+          0.505375,
+          0.3543
+        ],
+        [
+          0.49365,
+          0.359767
+        ]
+      ],
+      "center": {
+        "x": 0.505371,
+        "y": 0.372267
+      },
+      "area": 0.0015345,
+      "color": {
+        "label": "yellow",
+        "neutral": false,
+        "rgb": [
+          179,
+          149,
+          40
+        ],
+        "hsv": [
+          24.0,
+          212.0,
+          179.0
+        ],
+        "hue_spread": 0.1,
+        "confidence": 0.608,
+        "sample_source": "mask",
+        "chalk_likely": false,
+        "background_contamination_likely": false
+      },
+      "detection_score": 0.982,
+      "is_volume": false,
+      "source": "detector",
+      "detector_class": "hue-024",
+      "flags": [],
+      "problem_ids": [
+        "problem-004"
+      ]
+    },
+    {
+      "id": "hold-009",
+      "bbox": {
+        "x": 0.053708,
+        "y": 0.359373,
+        "width": 0.042975,
+        "height": 0.026567
+      },
+      "polygon": [
+        [
+          0.096192,
+          0.3668
+        ],
+        [
+          0.092283,
+          0.362107
+        ],
+        [
+          0.084475,
+          0.359767
+        ],
+        [
+          0.076658,
+          0.361327
+        ],
+        [
+          0.060058,
+          0.361327
+        ],
+        [
+          0.057125,
+          0.364453
+        ],
+        [
+          0.0542,
+          0.376953
+        ],
+        [
+          0.057125,
+          0.3793
+        ],
+        [
+          0.07275,
+          0.385547
+        ],
+        [
+          0.0835,
+          0.384767
+        ],
+        [
+          0.094242,
+          0.375393
+        ],
+        [
+          0.096192,
+          0.372267
+        ]
+      ],
+      "center": {
+        "x": 0.075196,
+        "y": 0.372657
+      },
+      "area": 0.00082568,
+      "color": {
+        "label": "red",
+        "neutral": false,
+        "rgb": [
+          214,
+          36,
+          40
+        ],
+        "hsv": [
+          179.0,
+          212.0,
+          214.0
+        ],
+        "hue_spread": 0.3,
+        "confidence": 0.799,
+        "sample_source": "mask",
+        "chalk_likely": false,
+        "background_contamination_likely": false
+      },
+      "detection_score": 0.99,
+      "is_volume": false,
+      "source": "detector",
+      "detector_class": "hue-179",
+      "flags": [],
+      "problem_ids": [
+        "problem-001"
+      ]
+    },
+    {
+      "id": "hold-010",
+      "bbox": {
+        "x": 0.760742,
+        "y": 0.432033,
+        "width": 0.06055,
+        "height": 0.04062
+      },
+      "polygon": [
+        [
+          0.771,
+          0.438673
+        ],
+        [
+          0.761233,
+          0.449607
+        ],
+        [
+          0.764158,
+          0.4582
+        ],
+        [
+          0.790525,
+          0.471487
+        ],
+        [
+          0.80615,
+          0.472267
+        ],
+        [
+          0.816892,
+          0.466013
+        ],
+        [
+          0.8208,
+          0.451173
+        ],
+        [
+          0.815917,
+          0.44492
+        ],
+        [
+          0.80615,
+          0.437893
+        ],
+        [
+          0.794433,
+          0.4332
+        ],
+        [
+          0.783692,
+          0.43242
+        ]
+      ],
+      "center": {
+        "x": 0.791017,
+        "y": 0.452343
+      },
+      "area": 0.00167192,
+      "color": {
+        "label": "blue",
+        "neutral": false,
+        "rgb": [
+          38,
+          92,
+          206
+        ],
+        "hsv": [
+          110.0,
+          208.0,
+          206.0
+        ],
+        "hue_spread": 0.1,
+        "confidence": 0.718,
+        "sample_source": "mask",
+        "chalk_likely": false,
+        "background_contamination_likely": false
+      },
+      "detection_score": 0.99,
+      "is_volume": false,
+      "source": "detector",
+      "detector_class": "hue-110",
+      "flags": [],
+      "problem_ids": [
+        "problem-005"
+      ]
+    },
+    {
+      "id": "hold-011",
+      "bbox": {
+        "x": 0.148433,
+        "y": 0.446093,
+        "width": 0.053717,
+        "height": 0.040627
+      },
+      "polygon": [
+        [
+          0.169433,
+          0.446487
+        ],
+        [
+          0.154783,
+          0.453513
+        ],
+        [
+          0.153808,
+          0.461327
+        ],
+        [
+          0.148925,
+          0.471487
+        ],
+        [
+          0.171383,
+          0.485547
+        ],
+        [
+          0.176267,
+          0.486327
+        ],
+        [
+          0.184083,
+          0.484767
+        ],
+        [
+          0.1958,
+          0.478513
+        ],
+        [
+          0.200683,
+          0.473827
+        ],
+        [
+          0.201658,
+          0.466013
+        ],
+        [
+          0.19775,
+          0.460547
+        ],
+        [
+          0.187008,
+          0.452733
+        ]
+      ],
+      "center": {
+        "x": 0.175292,
+        "y": 0.466407
+      },
+      "area": 0.00140799,
+      "color": {
+        "label": "purple",
+        "neutral": false,
+        "rgb": [
+          122,
+          58,
+          168
+        ],
+        "hsv": [
+          137.1,
+          167.0,
+          168.0
+        ],
+        "hue_spread": 0.4,
+        "confidence": 0.729,
+        "sample_source": "mask",
+        "chalk_likely": false,
+        "background_contamination_likely": false
+      },
+      "detection_score": 0.99,
+      "is_volume": false,
+      "source": "detector",
+      "detector_class": "hue-137",
+      "flags": [],
+      "problem_ids": [
+        "problem-002"
+      ]
+    },
+    {
+      "id": "hold-012",
+      "bbox": {
+        "x": 0.4541,
+        "y": 0.459373,
+        "width": 0.06055,
+        "height": 0.041407
+      },
+      "polygon": [
+        [
+          0.49365,
+          0.459767
+        ],
+        [
+          0.479983,
+          0.460547
+        ],
+        [
+          0.456542,
+          0.46992
+        ],
+        [
+          0.454592,
+          0.472267
+        ],
+        [
+          0.46045,
+          0.484767
+        ],
+        [
+          0.479983,
+          0.500393
+        ],
+        [
+          0.492675,
+          0.49336
+        ],
+        [
+          0.50635,
+          0.490233
+        ],
+        [
+          0.514158,
+          0.48008
+        ]
+      ],
+      "center": {
+        "x": 0.484375,
+        "y": 0.480077
+      },
+      "area": 0.00149419,
+      "color": {
+        "label": "yellow",
+        "neutral": false,
+        "rgb": [
+          236,
+          196,
+          40
+        ],
+        "hsv": [
+          24.0,
+          212.0,
+          236.0
+        ],
+        "hue_spread": 0.1,
+        "confidence": 0.823,
+        "sample_source": "mask",
+        "chalk_likely": false,
+        "background_contamination_likely": false
+      },
+      "detection_score": 0.99,
+      "is_volume": false,
+      "source": "detector",
+      "detector_class": "hue-024",
+      "flags": [],
+      "problem_ids": [
+        "problem-004"
+      ]
+    },
+    {
+      "id": "hold-013",
+      "bbox": {
+        "x": 0.371092,
+        "y": 0.497653,
+        "width": 0.052733,
+        "height": 0.03594
+      },
+      "polygon": [
+        [
+          0.38135,
+          0.498047
+        ],
+        [
+          0.379392,
+          0.499607
+        ],
+        [
+          0.378417,
+          0.509767
+        ],
+        [
+          0.371583,
+          0.51836
+        ],
+        [
+          0.371583,
+          0.521487
+        ],
+        [
+          0.380375,
+          0.528513
+        ],
+        [
+          0.393067,
+          0.53242
+        ],
+        [
+          0.411625,
+          0.5332
+        ],
+        [
+          0.419433,
+          0.523047
+        ],
+        [
+          0.423342,
+          0.512893
+        ],
+        [
+          0.415525,
+          0.500393
+        ],
+        [
+          0.4126,
+          0.498047
+        ]
+      ],
+      "center": {
+        "x": 0.397458,
+        "y": 0.515623
+      },
+      "area": 0.00141822,
+      "color": {
+        "label": "black",
+        "neutral": true,
+        "rgb": [
+          28,
+          28,
+          30
+        ],
+        "hsv": [
+          0.0,
+          16.0,
+          30.0
+        ],
+        "hue_spread": 0.0,
+        "confidence": 0.781,
+        "sample_source": "mask",
+        "chalk_likely": false,
+        "background_contamination_likely": false
+      },
+      "detection_score": 0.699,
+      "is_volume": false,
+      "source": "detector",
+      "detector_class": "neutral-dark",
+      "flags": [
+        "neutral_detection"
+      ],
+      "problem_ids": [
+        "problem-003"
+      ]
+    },
+    {
+      "id": "hold-014",
+      "bbox": {
+        "x": 0.881833,
+        "y": 0.505467,
+        "width": 0.046875,
+        "height": 0.032813
+      },
+      "polygon": [
+        [
+          0.919433,
+          0.50586
+        ],
+        [
+          0.89795,
+          0.50664
+        ],
+        [
+          0.894042,
+          0.5082
+        ],
+        [
+          0.8833,
+          0.51836
+        ],
+        [
+          0.882325,
+          0.523047
+        ],
+        [
+          0.895017,
+          0.5293
+        ],
+        [
+          0.902833,
+          0.537893
+        ],
+        [
+          0.928225,
+          0.5293
+        ],
+        [
+          0.92725,
+          0.51758
+        ],
+        [
+          0.924317,
+          0.510547
+        ]
+      ],
+      "center": {
+        "x": 0.905271,
+        "y": 0.521873
+      },
+      "area": 0.0010176,
+      "color": {
+        "label": "red",
+        "neutral": false,
+        "rgb": [
+          214,
+          36,
+          40
+        ],
+        "hsv": [
+          179.1,
+          212.0,
+          214.0
+        ],
+        "hue_spread": 0.4,
+        "confidence": 0.713,
+        "sample_source": "mask",
+        "chalk_likely": false,
+        "background_contamination_likely": false
+      },
+      "detection_score": 0.981,
+      "is_volume": false,
+      "source": "detector",
+      "detector_class": "hue-179",
+      "flags": [],
+      "problem_ids": [
+        "problem-006"
+      ]
+    },
+    {
+      "id": "hold-015",
+      "bbox": {
+        "x": 0.84375,
+        "y": 0.542187,
+        "width": 0.046875,
+        "height": 0.034373
+      },
+      "polygon": [
+        [
+          0.884275,
+          0.547267
+        ],
+        [
+          0.875492,
+          0.54258
+        ],
+        [
+          0.865725,
+          0.546487
+        ],
+        [
+          0.849125,
+          0.547267
+        ],
+        [
+          0.844242,
+          0.55664
+        ],
+        [
+          0.849125,
+          0.563673
+        ],
+        [
+          0.8501,
+          0.5707
+        ],
+        [
+          0.854,
+          0.574607
+        ],
+        [
+          0.858883,
+          0.576173
+        ],
+        [
+          0.874508,
+          0.575393
+        ],
+        [
+          0.884275,
+          0.56914
+        ],
+        [
+          0.890133,
+          0.5582
+        ],
+        [
+          0.889158,
+          0.551953
+        ]
+      ],
+      "center": {
+        "x": 0.867188,
+        "y": 0.559373
+      },
+      "area": 0.00111635,
+      "color": {
+        "label": "blue",
+        "neutral": false,
+        "rgb": [
+          38,
+          92,
+          206
+        ],
+        "hsv": [
+          110.0,
+          208.0,
+          206.0
+        ],
+        "hue_spread": 0.2,
+        "confidence": 0.787,
+        "sample_source": "mask",
+        "chalk_likely": false,
+        "background_contamination_likely": false
+      },
+      "detection_score": 0.99,
+      "is_volume": false,
+      "source": "detector",
+      "detector_class": "hue-110",
+      "flags": [],
+      "problem_ids": [
+        "problem-005"
+      ]
+    },
+    {
+      "id": "hold-016",
+      "bbox": {
+        "x": 0.219725,
+        "y": 0.557033,
+        "width": 0.0459,
+        "height": 0.033593
+      },
+      "polygon": [
+        [
+          0.253417,
+          0.5582
+        ],
+        [
+          0.236817,
+          0.55742
+        ],
+        [
+          0.220217,
+          0.566013
+        ],
+        [
+          0.220217,
+          0.56992
+        ],
+        [
+          0.224125,
+          0.576953
+        ],
+        [
+          0.23975,
+          0.590233
+        ],
+        [
+          0.250492,
+          0.587107
+        ],
+        [
+          0.254392,
+          0.58164
+        ],
+        [
+          0.265133,
+          0.573827
+        ],
+        [
+          0.263183,
+          0.566013
+        ]
+      ],
+      "center": {
+        "x": 0.242675,
+        "y": 0.57383
+      },
+      "area": 0.0009826,
+      "color": {
+        "label": "purple",
+        "neutral": false,
+        "rgb": [
+          122,
+          58,
+          168
+        ],
+        "hsv": [
+          137.1,
+          167.0,
+          168.0
+        ],
+        "hue_spread": 0.4,
+        "confidence": 0.763,
+        "sample_source": "mask",
+        "chalk_likely": false,
+        "background_contamination_likely": false
+      },
+      "detection_score": 0.99,
+      "is_volume": false,
+      "source": "detector",
+      "detector_class": "hue-137",
+      "flags": [],
+      "problem_ids": [
+        "problem-002"
+      ]
+    },
+    {
+      "id": "hold-017",
+      "bbox": {
+        "x": 0.522458,
+        "y": 0.572653,
+        "width": 0.042975,
+        "height": 0.029693
+      },
+      "polygon": [
+        [
+          0.553225,
+          0.573047
+        ],
+        [
+          0.5376,
+          0.573827
+        ],
+        [
+          0.531742,
+          0.575393
+        ],
+        [
+          0.523925,
+          0.584767
+        ],
+        [
+          0.52295,
+          0.591013
+        ],
+        [
+          0.5249,
+          0.59336
+        ],
+        [
+          0.53955,
+          0.601953
+        ],
+        [
+          0.543458,
+          0.601953
+        ],
+        [
+          0.553225,
+          0.597267
+        ],
+        [
+          0.560058,
+          0.596487
+        ],
+        [
+          0.562008,
+          0.59492
+        ],
+        [
+          0.564942,
+          0.587107
+        ]
+      ],
+      "center": {
+        "x": 0.543946,
+        "y": 0.5875
+      },
+      "area": 0.00086292,
+      "color": {
+        "label": "yellow",
+        "neutral": false,
+        "rgb": [
+          227,
+          188,
+          40
+        ],
+        "hsv": [
+          24.0,
+          212.0,
+          227.0
+        ],
+        "hue_spread": 0.1,
+        "confidence": 0.704,
+        "sample_source": "mask",
+        "chalk_likely": false,
+        "background_contamination_likely": false
+      },
+      "detection_score": 0.99,
+      "is_volume": false,
+      "source": "detector",
+      "detector_class": "hue-024",
+      "flags": [],
+      "problem_ids": [
+        "problem-004"
+      ]
+    },
+    {
+      "id": "hold-018",
+      "bbox": {
+        "x": 0.326175,
+        "y": 0.597653,
+        "width": 0.046875,
+        "height": 0.033593
+      },
+      "polygon": [
+        [
+          0.3335,
+          0.600393
+        ],
+        [
+          0.327633,
+          0.609767
+        ],
+        [
+          0.326658,
+          0.61836
+        ],
+        [
+          0.336425,
+          0.626173
+        ],
+        [
+          0.3501,
+          0.63086
+        ],
+        [
+          0.371583,
+          0.622267
+        ],
+        [
+          0.372558,
+          0.60508
+        ],
+        [
+          0.369625,
+          0.602733
+        ],
+        [
+          0.343258,
+          0.598047
+        ],
+        [
+          0.336425,
+          0.598047
+        ]
+      ],
+      "center": {
+        "x": 0.349613,
+        "y": 0.61445
+      },
+      "area": 0.00114181,
+      "color": {
+        "label": "black",
+        "neutral": true,
+        "rgb": [
+          28,
+          28,
+          30
+        ],
+        "hsv": [
+          0.0,
+          17.0,
+          30.0
+        ],
+        "hue_spread": 0.0,
+        "confidence": 0.784,
+        "sample_source": "mask",
+        "chalk_likely": false,
+        "background_contamination_likely": false
+      },
+      "detection_score": 0.703,
+      "is_volume": false,
+      "source": "detector",
+      "detector_class": "neutral-dark",
+      "flags": [
+        "neutral_detection"
+      ],
+      "problem_ids": [
+        "problem-003"
+      ]
+    },
+    {
+      "id": "hold-019",
+      "bbox": {
+        "x": 0.933592,
+        "y": 0.6125,
+        "width": 0.038092,
+        "height": 0.027347
+      },
+      "polygon": [
+        [
+          0.957517,
+          0.612893
+        ],
+        [
+          0.94775,
+          0.612893
+        ],
+        [
+          0.937992,
+          0.6168
+        ],
+        [
+          0.934083,
+          0.6207
+        ],
+        [
+          0.934083,
+          0.63164
+        ],
+        [
+          0.942875,
+          0.638673
+        ],
+        [
+          0.949708,
+          0.639453
+        ],
+        [
+          0.963375,
+          0.633987
+        ],
+        [
+          0.971192,
+          0.625393
+        ],
+        [
+          0.969242,
+          0.6207
+        ]
+      ],
+      "center": {
+        "x": 0.952637,
+        "y": 0.626173
+      },
+      "area": 0.00072397,
+      "color": {
+        "label": "red",
+        "neutral": false,
+        "rgb": [
+          214,
+          36,
+          40
+        ],
+        "hsv": [
+          179.1,
+          212.0,
+          214.0
+        ],
+        "hue_spread": 0.3,
+        "confidence": 0.791,
+        "sample_source": "mask",
+        "chalk_likely": false,
+        "background_contamination_likely": false
+      },
+      "detection_score": 0.99,
+      "is_volume": false,
+      "source": "detector",
+      "detector_class": "hue-179",
+      "flags": [],
+      "problem_ids": [
+        "problem-006"
+      ]
+    },
+    {
+      "id": "hold-020",
+      "bbox": {
+        "x": 0.728517,
+        "y": 0.646873,
+        "width": 0.048825,
+        "height": 0.03516
+      },
+      "polygon": [
+        [
+          0.742675,
+          0.648047
+        ],
+        [
+          0.733883,
+          0.658987
+        ],
+        [
+          0.730958,
+          0.660547
+        ],
+        [
+          0.729,
+          0.66992
+        ],
+        [
+          0.736817,
+          0.676953
+        ],
+        [
+          0.746583,
+          0.68164
+        ],
+        [
+          0.770017,
+          0.675393
+        ],
+        [
+          0.776858,
+          0.665233
+        ],
+        [
+          0.77295,
+          0.659767
+        ],
+        [
+          0.744625,
+          0.647267
+        ]
+      ],
+      "center": {
+        "x": 0.752929,
+        "y": 0.664453
+      },
+      "area": 0.00104333,
+      "color": {
+        "label": "blue",
+        "neutral": false,
+        "rgb": [
+          38,
+          92,
+          206
+        ],
+        "hsv": [
+          110.0,
+          208.0,
+          206.0
+        ],
+        "hue_spread": 0.2,
+        "confidence": 0.73,
+        "sample_source": "mask",
+        "chalk_likely": false,
+        "background_contamination_likely": false
+      },
+      "detection_score": 0.976,
+      "is_volume": false,
+      "source": "detector",
+      "detector_class": "hue-110",
+      "flags": [],
+      "problem_ids": [
+        "problem-005"
+      ]
+    },
+    {
+      "id": "hold-021",
+      "bbox": {
+        "x": 0.116208,
+        "y": 0.656247,
+        "width": 0.054692,
+        "height": 0.0375
+      },
+      "polygon": [
+        [
+          0.123533,
+          0.65742
+        ],
+        [
+          0.1167,
+          0.6668
+        ],
+        [
+          0.1167,
+          0.678513
+        ],
+        [
+          0.136233,
+          0.69336
+        ],
+        [
+          0.154783,
+          0.69336
+        ],
+        [
+          0.16455,
+          0.683987
+        ],
+        [
+          0.170408,
+          0.673047
+        ],
+        [
+          0.168458,
+          0.66992
+        ],
+        [
+          0.148925,
+          0.65664
+        ]
+      ],
+      "center": {
+        "x": 0.143554,
+        "y": 0.674997
+      },
+      "area": 0.00148851,
+      "color": {
+        "label": "purple",
+        "neutral": false,
+        "rgb": [
+          122,
+          58,
+          168
+        ],
+        "hsv": [
+          137.2,
+          167.0,
+          168.0
+        ],
+        "hue_spread": 0.4,
+        "confidence": 0.68,
+        "sample_source": "mask",
+        "chalk_likely": false,
+        "background_contamination_likely": false
+      },
+      "detection_score": 0.99,
+      "is_volume": false,
+      "source": "detector",
+      "detector_class": "hue-137",
+      "flags": [],
+      "problem_ids": [
+        "problem-002"
+      ]
+    },
+    {
+      "id": "hold-022",
+      "bbox": {
+        "x": 0.4209,
+        "y": 0.667967,
+        "width": 0.050783,
+        "height": 0.03594
+      },
+      "polygon": [
+        [
+          0.428225,
+          0.675393
+        ],
+        [
+          0.423342,
+          0.68164
+        ],
+        [
+          0.421383,
+          0.688673
+        ],
+        [
+          0.4458,
+          0.702733
+        ],
+        [
+          0.4624,
+          0.702733
+        ],
+        [
+          0.471192,
+          0.69492
+        ],
+        [
+          0.468258,
+          0.678513
+        ],
+        [
+          0.459475,
+          0.66836
+        ],
+        [
+          0.441892,
+          0.66836
+        ]
+      ],
+      "center": {
+        "x": 0.446292,
+        "y": 0.685937
+      },
+      "area": 0.00127709,
+      "color": {
+        "label": "yellow",
+        "neutral": false,
+        "rgb": [
+          236,
+          196,
+          40
+        ],
+        "hsv": [
+          24.0,
+          212.0,
+          236.0
+        ],
+        "hue_spread": 0.1,
+        "confidence": 0.717,
+        "sample_source": "mask",
+        "chalk_likely": false,
+        "background_contamination_likely": false
+      },
+      "detection_score": 0.99,
+      "is_volume": false,
+      "source": "detector",
+      "detector_class": "hue-024",
+      "flags": [],
+      "problem_ids": [
+        "problem-004"
+      ]
+    },
+    {
+      "id": "hold-023",
+      "bbox": {
+        "x": 0.371092,
+        "y": 0.703127,
+        "width": 0.042967,
+        "height": 0.032813
+      },
+      "polygon": [
+        [
+          0.39795,
+          0.703513
+        ],
+        [
+          0.390133,
+          0.703513
+        ],
+        [
+          0.377442,
+          0.708987
+        ],
+        [
+          0.374508,
+          0.712107
+        ],
+        [
+          0.371583,
+          0.723827
+        ],
+        [
+          0.38135,
+          0.73242
+        ],
+        [
+          0.388183,
+          0.735547
+        ],
+        [
+          0.402833,
+          0.73164
+        ],
+        [
+          0.413575,
+          0.726173
+        ],
+        [
+          0.407717,
+          0.710547
+        ]
+      ],
+      "center": {
+        "x": 0.392575,
+        "y": 0.719533
+      },
+      "area": 0.00094305,
+      "color": {
+        "label": "black",
+        "neutral": true,
+        "rgb": [
+          28,
+          28,
+          30
+        ],
+        "hsv": [
+          0.0,
+          16.0,
+          30.0
+        ],
+        "hue_spread": 0.0,
+        "confidence": 0.782,
+        "sample_source": "mask",
+        "chalk_likely": false,
+        "background_contamination_likely": false
+      },
+      "detection_score": 0.707,
+      "is_volume": false,
+      "source": "detector",
+      "detector_class": "neutral-dark",
+      "flags": [
+        "neutral_detection"
+      ],
+      "problem_ids": [
+        "problem-003"
+      ]
+    },
+    {
+      "id": "hold-024",
+      "bbox": {
+        "x": 0.901367,
+        "y": 0.719533,
+        "width": 0.0459,
+        "height": 0.02734
+      },
+      "polygon": [
+        [
+          0.909667,
+          0.721487
+        ],
+        [
+          0.907717,
+          0.723047
+        ],
+        [
+          0.908692,
+          0.727733
+        ],
+        [
+          0.901858,
+          0.737893
+        ],
+        [
+          0.901858,
+          0.740233
+        ],
+        [
+          0.910642,
+          0.746487
+        ],
+        [
+          0.920408,
+          0.74492
+        ],
+        [
+          0.935058,
+          0.7457
+        ],
+        [
+          0.942875,
+          0.741013
+        ],
+        [
+          0.946775,
+          0.728513
+        ],
+        [
+          0.944825,
+          0.724607
+        ],
+        [
+          0.93115,
+          0.71992
+        ],
+        [
+          0.918458,
+          0.71992
+        ]
+      ],
+      "center": {
+        "x": 0.924317,
+        "y": 0.733203
+      },
+      "area": 0.00093152,
+      "color": {
+        "label": "red",
+        "neutral": false,
+        "rgb": [
+          214,
+          36,
+          40
+        ],
+        "hsv": [
+          179.1,
+          212.0,
+          214.0
+        ],
+        "hue_spread": 0.3,
+        "confidence": 0.734,
+        "sample_source": "mask",
+        "chalk_likely": false,
+        "background_contamination_likely": false
+      },
+      "detection_score": 0.99,
+      "is_volume": false,
+      "source": "detector",
+      "detector_class": "hue-179",
+      "flags": [],
+      "problem_ids": [
+        "problem-006"
+      ]
+    },
+    {
+      "id": "hold-025",
+      "bbox": {
+        "x": 0.816408,
+        "y": 0.760153,
+        "width": 0.053708,
+        "height": 0.027347
+      },
+      "polygon": [
+        [
+          0.816892,
+          0.7668
+        ],
+        [
+          0.81885,
+          0.775393
+        ],
+        [
+          0.82275,
+          0.7832
+        ],
+        [
+          0.825683,
+          0.785547
+        ],
+        [
+          0.844242,
+          0.785547
+        ],
+        [
+          0.854,
+          0.787107
+        ],
+        [
+          0.862792,
+          0.78086
+        ],
+        [
+          0.869625,
+          0.773047
+        ],
+        [
+          0.855958,
+          0.760547
+        ],
+        [
+          0.839358,
+          0.760547
+        ]
+      ],
+      "center": {
+        "x": 0.843263,
+        "y": 0.773827
+      },
+      "area": 0.0010417,
+      "color": {
+        "label": "blue",
+        "neutral": false,
+        "rgb": [
+          38,
+          92,
+          206
+        ],
+        "hsv": [
+          110.0,
+          208.0,
+          206.0
+        ],
+        "hue_spread": 0.2,
+        "confidence": 0.811,
+        "sample_source": "mask",
+        "chalk_likely": false,
+        "background_contamination_likely": false
+      },
+      "detection_score": 0.99,
+      "is_volume": false,
+      "source": "detector",
+      "detector_class": "hue-110",
+      "flags": [],
+      "problem_ids": [
+        "problem-005"
+      ]
+    },
+    {
+      "id": "hold-026",
+      "bbox": {
+        "x": 0.188475,
+        "y": 0.770313,
+        "width": 0.046875,
+        "height": 0.033593
+      },
+      "polygon": [
+        [
+          0.234867,
+          0.783987
+        ],
+        [
+          0.220217,
+          0.7707
+        ],
+        [
+          0.21045,
+          0.773047
+        ],
+        [
+          0.191892,
+          0.773047
+        ],
+        [
+          0.190917,
+          0.783987
+        ],
+        [
+          0.188967,
+          0.787893
+        ],
+        [
+          0.189942,
+          0.79414
+        ],
+        [
+          0.19385,
+          0.798047
+        ],
+        [
+          0.205567,
+          0.802733
+        ],
+        [
+          0.218258,
+          0.803513
+        ],
+        [
+          0.234867,
+          0.787107
+        ]
+      ],
+      "center": {
+        "x": 0.211913,
+        "y": 0.78711
+      },
+      "area": 0.00109749,
+      "color": {
+        "label": "purple",
+        "neutral": false,
+        "rgb": [
+          122,
+          58,
+          168
+        ],
+        "hsv": [
+          137.1,
+          167.0,
+          168.0
+        ],
+        "hue_spread": 0.4,
+        "confidence": 0.785,
+        "sample_source": "mask",
+        "chalk_likely": false,
+        "background_contamination_likely": false
+      },
+      "detection_score": 0.99,
+      "is_volume": false,
+      "source": "detector",
+      "detector_class": "hue-137",
+      "flags": [],
+      "problem_ids": [
+        "problem-002"
+      ]
+    },
+    {
+      "id": "hold-027",
+      "bbox": {
+        "x": 0.511717,
+        "y": 0.781253,
+        "width": 0.0459,
+        "height": 0.029687
+      },
+      "polygon": [
+        [
+          0.555175,
+          0.785547
+        ],
+        [
+          0.53955,
+          0.78164
+        ],
+        [
+          0.521975,
+          0.78242
+        ],
+        [
+          0.517092,
+          0.784767
+        ],
+        [
+          0.512208,
+          0.7918
+        ],
+        [
+          0.518067,
+          0.801173
+        ],
+        [
+          0.525875,
+          0.80742
+        ],
+        [
+          0.532717,
+          0.810547
+        ],
+        [
+          0.55615,
+          0.799607
+        ],
+        [
+          0.553225,
+          0.79492
+        ],
+        [
+          0.553225,
+          0.7918
+        ],
+        [
+          0.557125,
+          0.788673
+        ]
+      ],
+      "center": {
+        "x": 0.534667,
+        "y": 0.796097
+      },
+      "area": 0.00089797,
+      "color": {
+        "label": "yellow",
+        "neutral": false,
+        "rgb": [
+          235,
+          196,
+          40
+        ],
+        "hsv": [
+          24.0,
+          212.0,
+          235.0
+        ],
+        "hue_spread": 0.1,
+        "confidence": 0.741,
+        "sample_source": "mask",
+        "chalk_likely": false,
+        "background_contamination_likely": false
+      },
+      "detection_score": 0.99,
+      "is_volume": false,
+      "source": "detector",
+      "detector_class": "hue-024",
+      "flags": [],
+      "problem_ids": [
+        "problem-004"
+      ]
+    },
+    {
+      "id": "hold-028",
+      "bbox": {
+        "x": 0.332033,
+        "y": 0.81094,
+        "width": 0.053708,
+        "height": 0.033593
+      },
+      "polygon": [
+        [
+          0.332517,
+          0.825393
+        ],
+        [
+          0.332517,
+          0.8293
+        ],
+        [
+          0.354,
+          0.84414
+        ],
+        [
+          0.367675,
+          0.84258
+        ],
+        [
+          0.374508,
+          0.833987
+        ],
+        [
+          0.38525,
+          0.8293
+        ],
+        [
+          0.377442,
+          0.81992
+        ],
+        [
+          0.36865,
+          0.815233
+        ],
+        [
+          0.354983,
+          0.814453
+        ],
+        [
+          0.345217,
+          0.811327
+        ],
+        [
+          0.340333,
+          0.814453
+        ]
+      ],
+      "center": {
+        "x": 0.358887,
+        "y": 0.827737
+      },
+      "area": 0.0010892,
+      "color": {
+        "label": "black",
+        "neutral": true,
+        "rgb": [
+          28,
+          28,
+          30
+        ],
+        "hsv": [
+          0.0,
+          17.0,
+          30.0
+        ],
+        "hue_spread": 0.0,
+        "confidence": 0.786,
+        "sample_source": "mask",
+        "chalk_likely": false,
+        "background_contamination_likely": false
+      },
+      "detection_score": 0.711,
+      "is_volume": false,
+      "source": "detector",
+      "detector_class": "neutral-dark",
+      "flags": [
+        "neutral_detection"
+      ],
+      "problem_ids": [
+        "problem-003"
+      ]
+    },
+    {
+      "id": "hold-029",
+      "bbox": {
+        "x": 0.749025,
+        "y": 0.86406,
+        "width": 0.053708,
+        "height": 0.032033
+      },
+      "polygon": [
+        [
+          0.755375,
+          0.86758
+        ],
+        [
+          0.753417,
+          0.86914
+        ],
+        [
+          0.749508,
+          0.887107
+        ],
+        [
+          0.76025,
+          0.89414
+        ],
+        [
+          0.771975,
+          0.89336
+        ],
+        [
+          0.7876,
+          0.8957
+        ],
+        [
+          0.794433,
+          0.890233
+        ],
+        [
+          0.80225,
+          0.8793
+        ],
+        [
+          0.801267,
+          0.876953
+        ],
+        [
+          0.784667,
+          0.864453
+        ],
+        [
+          0.769042,
+          0.864453
+        ]
+      ],
+      "center": {
+        "x": 0.775879,
+        "y": 0.880077
+      },
+      "area": 0.00124855,
+      "color": {
+        "label": "blue",
+        "neutral": false,
+        "rgb": [
+          38,
+          92,
+          206
+        ],
+        "hsv": [
+          110.0,
+          208.0,
+          206.0
+        ],
+        "hue_spread": 0.2,
+        "confidence": 0.784,
+        "sample_source": "mask",
+        "chalk_likely": false,
+        "background_contamination_likely": false
+      },
+      "detection_score": 0.99,
+      "is_volume": false,
+      "source": "detector",
+      "detector_class": "hue-110",
+      "flags": [],
+      "problem_ids": [
+        "problem-005"
+      ]
+    },
+    {
+      "id": "hold-030",
+      "bbox": {
+        "x": 0.100583,
+        "y": 0.870313,
+        "width": 0.059575,
+        "height": 0.034373
+      },
+      "polygon": [
+        [
+          0.101075,
+          0.88242
+        ],
+        [
+          0.105958,
+          0.89258
+        ],
+        [
+          0.127442,
+          0.901173
+        ],
+        [
+          0.144042,
+          0.9043
+        ],
+        [
+          0.1499,
+          0.902733
+        ],
+        [
+          0.157717,
+          0.890233
+        ],
+        [
+          0.159667,
+          0.8832
+        ],
+        [
+          0.158692,
+          0.877733
+        ],
+        [
+          0.1333,
+          0.8707
+        ],
+        [
+          0.115725,
+          0.871487
+        ]
+      ],
+      "center": {
+        "x": 0.130371,
+        "y": 0.8875
+      },
+      "area": 0.00140389,
+      "color": {
+        "label": "purple",
+        "neutral": false,
+        "rgb": [
+          122,
+          58,
+          168
+        ],
+        "hsv": [
+          137.1,
+          167.0,
+          168.0
+        ],
+        "hue_spread": 0.3,
+        "confidence": 0.754,
+        "sample_source": "mask",
+        "chalk_likely": false,
+        "background_contamination_likely": false
+      },
+      "detection_score": 0.99,
+      "is_volume": false,
+      "source": "detector",
+      "detector_class": "hue-137",
+      "flags": [],
+      "problem_ids": [
+        "problem-002"
+      ]
+    },
+    {
+      "id": "hold-031",
+      "bbox": {
+        "x": 0.43945,
+        "y": 0.882033,
+        "width": 0.056642,
+        "height": 0.035933
+      },
+      "polygon": [
+        [
+          0.4458,
+          0.883987
+        ],
+        [
+          0.44385,
+          0.897267
+        ],
+        [
+          0.439942,
+          0.9043
+        ],
+        [
+          0.439942,
+          0.90742
+        ],
+        [
+          0.4458,
+          0.912107
+        ],
+        [
+          0.461425,
+          0.91758
+        ],
+        [
+          0.474125,
+          0.91758
+        ],
+        [
+          0.49365,
+          0.908987
+        ],
+        [
+          0.495608,
+          0.898047
+        ],
+        [
+          0.4917,
+          0.8918
+        ],
+        [
+          0.485842,
+          0.887893
+        ],
+        [
+          0.474125,
+          0.8832
+        ],
+        [
+          0.44775,
+          0.88242
+        ]
+      ],
+      "center": {
+        "x": 0.467771,
+        "y": 0.9
+      },
+      "area": 0.00152866,
+      "color": {
+        "label": "yellow",
+        "neutral": false,
+        "rgb": [
+          236,
+          196,
+          40
+        ],
+        "hsv": [
+          24.0,
+          212.0,
+          236.0
+        ],
+        "hue_spread": 0.1,
+        "confidence": 0.774,
+        "sample_source": "mask",
+        "chalk_likely": false,
+        "background_contamination_likely": false
+      },
+      "detection_score": 0.99,
+      "is_volume": false,
+      "source": "detector",
+      "detector_class": "hue-024",
+      "flags": [],
+      "problem_ids": [
+        "problem-004"
+      ]
+    }
+  ],
+  "problems": [
+    {
+      "id": "problem-001",
+      "display_name": "Red · left",
+      "color_label": "red",
+      "color_rgb": [
+        213,
+        36,
+        40
+      ],
+      "hold_ids": [
+        "hold-001",
+        "hold-002",
+        "hold-005",
+        "hold-009"
+      ],
+      "ambiguous_hold_ids": [],
+      "shared_hold_ids": [],
+      "confidence_grouping": 0.731,
+      "flags": [],
+      "needs_start_finish": false,
+      "bbox": {
+        "x": 0.0332,
+        "y": 0.078907,
+        "width": 0.124025,
+        "height": 0.307033
+      },
+      "position_label": "left"
+    },
+    {
+      "id": "problem-002",
+      "display_name": "Purple · left",
+      "color_label": "purple",
+      "color_rgb": [
+        122,
+        58,
+        168
+      ],
+      "hold_ids": [
+        "hold-004",
+        "hold-007",
+        "hold-011",
+        "hold-016",
+        "hold-021",
+        "hold-026",
+        "hold-030"
+      ],
+      "ambiguous_hold_ids": [],
+      "shared_hold_ids": [],
+      "confidence_grouping": 0.729,
+      "flags": [],
+      "needs_start_finish": false,
+      "bbox": {
+        "x": 0.100583,
+        "y": 0.232033,
+        "width": 0.201175,
+        "height": 0.672653
+      },
+      "position_label": "left"
+    },
+    {
+      "id": "problem-003",
+      "display_name": "Black · centre",
+      "color_label": "black",
+      "color_rgb": [
+        28,
+        28,
+        30
+      ],
+      "hold_ids": [
+        "hold-013",
+        "hold-018",
+        "hold-023",
+        "hold-028"
+      ],
+      "ambiguous_hold_ids": [],
+      "shared_hold_ids": [],
+      "confidence_grouping": 0.482,
+      "flags": [
+        "neutral_color"
+      ],
+      "needs_start_finish": false,
+      "bbox": {
+        "x": 0.326175,
+        "y": 0.497653,
+        "width": 0.09765,
+        "height": 0.34688
+      },
+      "position_label": "centre"
+    },
+    {
+      "id": "problem-004",
+      "display_name": "Yellow · centre",
+      "color_label": "yellow",
+      "color_rgb": [
+        235,
+        196,
+        40
+      ],
+      "hold_ids": [
+        "hold-008",
+        "hold-012",
+        "hold-017",
+        "hold-022",
+        "hold-027",
+        "hold-031"
+      ],
+      "ambiguous_hold_ids": [],
+      "shared_hold_ids": [],
+      "confidence_grouping": 0.723,
+      "flags": [],
+      "needs_start_finish": false,
+      "bbox": {
+        "x": 0.4209,
+        "y": 0.353907,
+        "width": 0.144533,
+        "height": 0.56406
+      },
+      "position_label": "centre"
+    },
+    {
+      "id": "problem-005",
+      "display_name": "Blue · right",
+      "color_label": "blue",
+      "color_rgb": [
+        38,
+        92,
+        206
+      ],
+      "hold_ids": [
+        "hold-003",
+        "hold-006",
+        "hold-010",
+        "hold-015",
+        "hold-020",
+        "hold-025",
+        "hold-029"
+      ],
+      "ambiguous_hold_ids": [],
+      "shared_hold_ids": [],
+      "confidence_grouping": 0.736,
+      "flags": [],
+      "needs_start_finish": false,
+      "bbox": {
+        "x": 0.728517,
+        "y": 0.217967,
+        "width": 0.162108,
+        "height": 0.678127
+      },
+      "position_label": "right"
+    },
+    {
+      "id": "problem-006",
+      "display_name": "Red · right",
+      "color_label": "red",
+      "color_rgb": [
+        214,
+        36,
+        40
+      ],
+      "hold_ids": [
+        "hold-014",
+        "hold-019",
+        "hold-024"
+      ],
+      "ambiguous_hold_ids": [],
+      "shared_hold_ids": [],
+      "confidence_grouping": 0.578,
+      "flags": [],
+      "needs_start_finish": false,
+      "bbox": {
+        "x": 0.881833,
+        "y": 0.505467,
+        "width": 0.08985,
+        "height": 0.241407
+      },
+      "position_label": "right"
+    }
+  ],
+  "warnings": [
+    "Built-in colour detector: holds that match the wall colour, grey volumes and shadowed holds can be missed. Review every proposal."
+  ],
+  "timings_ms": {}
+}

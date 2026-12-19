@@ -1,0 +1,37 @@
+{
+  "coordinate_space": "pixel",
+  "image_size": {
+    "width": 640,
+    "height": 480
+  },
+  "model_id": "synthetic-fixture",
+  "model_version": "1",
+  "detections": [
+    {
+      "id": "hold-red-left",
+      "bbox": [105, 120, 157, 167],
+      "detection_score": 0.98
+    },
+    {
+      "id": "hold-red-right",
+      "bbox": [194, 169, 246, 216],
+      "detection_score": 0.96
+    },
+    {
+      "id": "hold-blue-left",
+      "bbox": [398, 119, 452, 171],
+      "detection_score": 0.91
+    },
+    {
+      "id": "hold-blue-right",
+      "bbox": [464, 190, 518, 242],
+      "detection_score": 0.88
+    },
+    {
+      "id": "volume-shared",
+      "bbox": [275, 140, 365, 230],
+      "is_volume": true,
+      "detection_score": 0.83
+    }
+  ]
+}

@@ -1,0 +1,527 @@
+{
+  "$defs": {
+    "Box": {
+      "additionalProperties": false,
+      "description": "Axis-aligned box as fractions of the upright original image.",
+      "properties": {
+        "x": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Y",
+          "type": "number"
+        },
+        "width": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Width",
+          "type": "number"
+        },
+        "height": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Height",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "width",
+        "height"
+      ],
+      "title": "Box",
+      "type": "object"
+    },
+    "Hold": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "bbox": {
+          "$ref": "#/$defs/Box"
+        },
+        "polygon": {
+          "anyOf": [
+            {
+              "items": {
+                "items": {
+                  "maximum": 1,
+                  "minimum": 0,
+                  "type": "number"
+                },
+                "maxItems": 2,
+                "minItems": 2,
+                "type": "array"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Outline as [x, y] fractions; null when only a box is known",
+          "title": "Polygon"
+        },
+        "center": {
+          "$ref": "#/$defs/Point"
+        },
+        "area": {
+          "description": "Outline (or box) area as a fraction of the image area",
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Area",
+          "type": "number"
+        },
+        "color": {
+          "$ref": "#/$defs/HoldColor"
+        },
+        "detection_score": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Detection Score"
+        },
+        "is_volume": {
+          "title": "Is Volume",
+          "type": "boolean"
+        },
+        "source": {
+          "enum": [
+            "detector",
+            "recorded",
+            "manual"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "detector_class": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Detector Class"
+        },
+        "flags": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Flags",
+          "type": "array"
+        },
+        "problem_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Problem Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "bbox",
+        "center",
+        "area",
+        "color",
+        "is_volume",
+        "source"
+      ],
+      "title": "Hold",
+      "type": "object"
+    },
+    "HoldColor": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "description": "red, orange, yellow, green, teal, blue, purple, pink, brown, white, grey or black",
+          "title": "Label",
+          "type": "string"
+        },
+        "neutral": {
+          "title": "Neutral",
+          "type": "boolean"
+        },
+        "rgb": {
+          "items": {
+            "maximum": 255,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Rgb",
+          "type": "array"
+        },
+        "hsv": {
+          "description": "OpenCV H 0-179, S 0-255, V 0-255",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Hsv",
+          "type": "array"
+        },
+        "hue_spread": {
+          "minimum": 0,
+          "title": "Hue Spread",
+          "type": "number"
+        },
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "sample_source": {
+          "enum": [
+            "mask",
+            "bbox_interior"
+          ],
+          "title": "Sample Source",
+          "type": "string"
+        },
+        "chalk_likely": {
+          "title": "Chalk Likely",
+          "type": "boolean"
+        },
+        "background_contamination_likely": {
+          "title": "Background Contamination Likely",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "label",
+        "neutral",
+        "rgb",
+        "hsv",
+        "hue_spread",
+        "confidence",
+        "sample_source",
+        "chalk_likely",
+        "background_contamination_likely"
+      ],
+      "title": "HoldColor",
+      "type": "object"
+    },
+    "ImageInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "width": {
+          "description": "Upright (EXIF-corrected) width in pixels",
+          "exclusiveMinimum": 0,
+          "title": "Width",
+          "type": "integer"
+        },
+        "height": {
+          "description": "Upright (EXIF-corrected) height in pixels",
+          "exclusiveMinimum": 0,
+          "title": "Height",
+          "type": "integer"
+        },
+        "orientation": {
+          "const": "upright",
+          "default": "upright",
+          "title": "Orientation",
+          "type": "string"
+        },
+        "coordinate_space": {
+          "const": "normalized",
+          "default": "normalized",
+          "title": "Coordinate Space",
+          "type": "string"
+        }
+      },
+      "required": [
+        "width",
+        "height"
+      ],
+      "title": "ImageInfo",
+      "type": "object"
+    },
+    "ModelInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "version": {
+          "title": "Version",
+          "type": "string"
+        },
+        "kind": {
+          "description": "recorded = imported JSON, heuristic = built-in colour detector, onnx = learned model",
+          "enum": [
+            "recorded",
+            "heuristic",
+            "onnx"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "inference_performed_locally": {
+          "description": "True when detection ran in this process",
+          "title": "Inference Performed Locally",
+          "type": "boolean"
+        },
+        "score_semantics": {
+          "enum": [
+            "probability",
+            "heuristic",
+            "recorded",
+            "none"
+          ],
+          "title": "Score Semantics",
+          "type": "string"
+        },
+        "license": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "License"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        },
+        "parameters": {
+          "additionalProperties": true,
+          "title": "Parameters",
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "kind",
+        "inference_performed_locally",
+        "score_semantics"
+      ],
+      "title": "ModelInfo",
+      "type": "object"
+    },
+    "Point": {
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Y",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ],
+      "title": "Point",
+      "type": "object"
+    },
+    "Problem": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "display_name": {
+          "description": "Short label such as \"Purple · left\"",
+          "title": "Display Name",
+          "type": "string"
+        },
+        "color_label": {
+          "title": "Color Label",
+          "type": "string"
+        },
+        "color_rgb": {
+          "items": {
+            "maximum": 255,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Color Rgb",
+          "type": "array"
+        },
+        "hold_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Hold Ids",
+          "type": "array"
+        },
+        "ambiguous_hold_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Ambiguous Hold Ids",
+          "type": "array"
+        },
+        "shared_hold_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Shared Hold Ids",
+          "type": "array"
+        },
+        "confidence_grouping": {
+          "description": "Heuristic grouping confidence, separate from detection scores",
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence Grouping",
+          "type": "number"
+        },
+        "flags": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Flags",
+          "type": "array"
+        },
+        "needs_start_finish": {
+          "description": "Ask the climber for start and finish before trusting membership",
+          "title": "Needs Start Finish",
+          "type": "boolean"
+        },
+        "bbox": {
+          "$ref": "#/$defs/Box"
+        },
+        "position_label": {
+          "enum": [
+            "left",
+            "centre",
+            "right"
+          ],
+          "title": "Position Label",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "display_name",
+        "color_label",
+        "color_rgb",
+        "hold_ids",
+        "ambiguous_hold_ids",
+        "shared_hold_ids",
+        "confidence_grouping",
+        "flags",
+        "needs_start_finish",
+        "bbox",
+        "position_label"
+      ],
+      "title": "Problem",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Proposed holds and problems for one photo. Proposals, not confirmed routes.",
+  "properties": {
+    "schema_version": {
+      "const": "1.2",
+      "default": "1.2",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "image": {
+      "$ref": "#/$defs/ImageInfo"
+    },
+    "region": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Box"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Part of the photo that was analysed (the climber's crop); null means the whole photo. Coordinates everywhere else are still fractions of the whole upright photo."
+    },
+    "model": {
+      "$ref": "#/$defs/ModelInfo"
+    },
+    "holds": {
+      "items": {
+        "$ref": "#/$defs/Hold"
+      },
+      "title": "Holds",
+      "type": "array"
+    },
+    "problems": {
+      "items": {
+        "$ref": "#/$defs/Problem"
+      },
+      "title": "Problems",
+      "type": "array"
+    },
+    "warnings": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+    },
+    "timings_ms": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "title": "Timings Ms",
+      "type": "object"
+    }
+  },
+  "required": [
+    "image",
+    "model",
+    "holds",
+    "problems"
+  ],
+  "title": "AnalysisDocument",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://commit.local/contracts/analysis.schema.json"
+}
