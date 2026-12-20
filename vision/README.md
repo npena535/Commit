@@ -73,6 +73,7 @@ The **developer inspector** next to the phone frame is not part of the app. It l
 - see timings and warnings
 - show hold IDs or every detection
 - inspect the JSON of any hold or problem
+- **Label every hold** on the current photo and download the labels (see [Evaluate against your own labels](#evaluate-against-your-own-labels))
 - download the analysis, the annotated PNG, or a **Reference for evaluate.py** built from the holds you confirmed
 
 ### Opening it on your iPhone (before Expo)
@@ -322,8 +323,26 @@ The future Expo app can call `/analyse` on this server over the LAN during devel
 
 ## Evaluate against your own labels
 
-1. In the PC prototype, analyse a photo, fix one problem completely (remove wrong holds, add missed ones), then choose **Reference for evaluate.py**. Repeat for other problems on the same photo and merge them, or write the reference by hand. The format is in the docstring of [evaluate.py](evaluate.py).
-2. Run:
+This is how to find out how well hold detection works on *your* walls, and whether a change helps.
+
+**Label a photo (about 2–5 minutes each).**
+
+1. Put the photo in `vision/photos/` (ignored by Git) and open it in the PC prototype. Frame the part you care about, or use the whole photo.
+2. On the "Which one are you climbing?" screen, choose **Label every hold** in the developer panel. Every outline starts marked.
+3. Tap each outline that is not a hold (a shadow, tag, wall patch, person) to unmark it. Use **+ Add hold** and tap each hold it missed; on a busy wall, zoom in with the scroll wheel first. Volumes count as holds. **Undo** works.
+4. Choose **Download labels** and move `NAME.reference.json` next to the photo in `vision/photos/`.
+
+The labels record the framed area, so the photo is scored inside the same frame later. They are *complete*: anything not marked is not a hold, which makes precision meaningful.
+
+**Score every labelled photo:**
+
+```bash
+vision/.venv/Scripts/python.exe -m vision.evaluate --photos vision/photos --out vision/output/eval
+```
+
+It runs the detector (`--detector sam` by default, or `classical`; `--sensitivity`) on each photo that has labels and prints holds found and marked, precision, recall and seconds per photo, plus totals. `--out` also writes each analysis and a review image: green outlines matched a label, red ones are extra, yellow boxes are labelled holds it missed. `--json` prints the full result. Send me the table, or the review images if you're happy to share them, and I can tune against your walls instead of public photos.
+
+**One problem at a time.** To score the ≤ 2-corrections gate for a problem, fix that problem completely on the check screen, then choose **Reference for evaluate.py**. That reference marks one problem only, so its precision is not reported. Score it against a saved analysis:
 
 ```bash
 vision/.venv/Scripts/python.exe -m vision.evaluate \
@@ -331,7 +350,7 @@ vision/.venv/Scripts/python.exe -m vision.evaluate \
   --reference vision/photos/wall.reference.json
 ```
 
-A hold counts as matched at IoU ≥ 0.3, which you can change with `--iou`. For each reference problem, *corrections* = missing holds + extra holds in the best-matching proposal. The PRD gate is that at least 80% of clear single-colour problems need ≤ 2 corrections.
+A hold counts as matched when the boxes overlap at IoU ≥ 0.3, which you can change with `--iou`. For each reference problem, *corrections* = missing holds + extra holds in the best-matching proposal. The PRD gate is that at least 80% of clear single-colour problems need ≤ 2 corrections.
 
 ## Tests
 
@@ -339,7 +358,7 @@ A hold counts as matched at IoU ≥ 0.3, which you can change with `--iou`. For 
 vision/.venv/Scripts/python.exe -m pytest vision/tests
 ```
 
-On 2026-12-16 (Python 3.12.10, Node 26, Windows 11), the 107 tests passed in about 20–40 seconds. One of them runs the real Segment Anything model on the synthetic wall; it is skipped until `./demo.sh get-model` has been run. The other SAM tests replace the model with a fake "perfect segmenter" (and a fake people detector), so they check this project's proposals, filters, scaling and de-duplication without the download. The pinned-download tests use local `file://` URLs, not the network. That count includes one pytest test that runs the 14 JavaScript beta tests with `node --test vision/tests/js`; it is skipped if Node.js isn't installed. They are deterministic and use no network or private photos. They cover:
+On 2026-12-18 (Python 3.12.10, Node 26, Windows 11), the 109 tests passed in about 25–40 seconds. One of them runs the real Segment Anything model on the synthetic wall; it is skipped until `./demo.sh get-model` has been run. The other SAM tests replace the model with a fake "perfect segmenter" (and a fake people detector), so they check this project's proposals, filters, scaling and de-duplication without the download. The pinned-download tests use local `file://` URLs, not the network. That count includes one pytest test that runs the 14 JavaScript beta tests with `node --test vision/tests/js`; it is skipped if Node.js isn't installed. They are deterministic and use no network or private photos. They cover:
 - red hue wraparound; red vs pink kept separate
 - neutral white, grey and black holds; chalk
 - repeated colours split into separate problems; overlapping proposals flagged ambiguous; shared volumes
@@ -352,6 +371,7 @@ On 2026-12-16 (Python 3.12.10, Node 26, Windows 11), the 107 tests passed in abo
   - tape and seams are ignored
   - black holds are found
 - the synthetic-wall accuracy gate
+- scoring a folder of labelled photos: complete and one-problem references, framed labels, review images, a missing photo; extra and missed holds listed
 - ONNX: letterbox, decoding with NMS, end-to-end decoding, manifest SHA verification, and a full run with a fake session
 - start/finish refinement
 - the Segment Anything detector's rules, with the fake segmenter:
@@ -486,8 +506,8 @@ Direct dependencies are MIT, BSD or Apache-2.0; [requirements.txt](requirements.
 ## Next practical experiment
 
 1. **Photograph two gyms with consent.** Take 10–20 photos per gym, straight on, with the wall filling the frame, and store them in `vision/photos/`.
-2. **Label them.** In the PC prototype, confirm 3–5 clear problems per photo and export references. This also measures how long correction takes, which the PRD cares about.
-3. **Score them** with `vision.evaluate`, `sam` against `classical` at each sensitivity, and record precision, recall, seconds per photo and the ≤2-corrections rate in this README.
+2. **Label them** with **Label every hold** (see [Evaluate against your own labels](#evaluate-against-your-own-labels)), and for a few clear problems per photo also export a one-problem reference. Note how long labelling takes, which the PRD cares about.
+3. **Score them** with `python -m vision.evaluate --photos vision/photos`, `sam` against `classical` at each sensitivity, and record precision, recall, seconds per photo and the ≤2-corrections rate in this README.
 4. **Then train a fast detector from SAM's outlines.** SAM is too slow to run hundreds of times per photo on a phone. Its corrected outlines are good training labels, though. Train an Apache-2.0 detector (RF-DETR or D-FINE) on them plus permissively licensed data, export it to ONNX (`--detector onnx`, scored against the same references) and later to Core ML for the app.
 5. **Try the beta with climbers.** On 5–10 problems they have sent, compare the suggested sequence with what they actually did. Count the moves that match, and note which cues helped. This is the PRD's gate before showing beta publicly.
 6. **Then start `mobile/`** with Expo Router and SQLite, calling `/analyse` over `--lan`. `web/js/beta.js` and `web/js/geometry.js` are pure functions that move across to TypeScript unchanged.
@@ -503,7 +523,7 @@ vision/
   grouping.py          colour clustering, spatial split, flags, start/finish refine
   render.py            annotated overview, detections and per-problem previews
   contract.py          Pydantic models -> contracts/analysis.schema.json
-  evaluate.py          precision / recall / corrections against references
+  evaluate.py          precision / recall / corrections; scores a folder of labelled photos
   detectors/           base interface, classical, sam_holds (Segment Anything), people (climbers), onnx_yolo, recorded
   fetch_model.py       pinned, SHA-256-verified model downloads (./demo.sh get-model)
   models/              downloaded weights; ignored by Git

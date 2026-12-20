@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#0a0a0a" />
     <title>Commit · PC prototype</title>
     <link rel="icon" href="data:," />
     <link rel="stylesheet" href="/app.css" />
@@ -186,7 +186,7 @@
           </div>
           <h1 class="display list-title">Projects</h1>
           <ul class="project-list" id="projectList"></ul>
-          <p class="empty" id="projectsEmpty" hidden>No saved problems yet. Scan a wall to start one.</p>
+          <p class="empty" id="projectsEmpty" hidden><strong>No saved problems yet.</strong> Scan a wall to start one.</p>
         </section>
 
         <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
@@ -220,6 +220,11 @@
           <h3>Inspect</h3>
           <p class="hint">Tap a hold or choose a problem to see its record.</p>
           <pre id="inspectJson">—</pre>
+        </section>
+        <section>
+          <h3>Label</h3>
+          <p class="hint">Mark every hold on this photo: remove outlines that aren't holds, add the ones it missed, then download the labels next to the photo in vision/photos/ and score detectors with <code>python -m vision.evaluate --photos vision/photos</code>.</p>
+          <button class="inspector-button" id="labelButton" type="button" disabled>Label every hold</button>
         </section>
         <section class="downloads">
           <h3>Export</h3>

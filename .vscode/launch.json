@@ -1,0 +1,27 @@
+{
+  // F5 in VS Code. Uses the project venv; the server picks a free port and opens the browser.
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Commit: PC prototype",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "vision.server",
+      "cwd": "${workspaceFolder}",
+      "python": "${workspaceFolder}/vision/.venv/Scripts/python.exe",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "Commit: analyse the open photo (CLI)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "vision.cli",
+      "cwd": "${workspaceFolder}",
+      "python": "${workspaceFolder}/vision/.venv/Scripts/python.exe",
+      "args": ["--image", "${file}", "--output-dir", "${workspaceFolder}/vision/output/${fileBasenameNoExtension}"],
+      "console": "integratedTerminal",
+      "justMyCode": true
+    }
+  ]
+}

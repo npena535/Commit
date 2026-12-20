@@ -1,0 +1,33 @@
+# Environments and secrets
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+
+# Node / Expo (mobile/)
+node_modules/
+.expo/
+dist/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Vision: private photos, generated output and model weights never go in Git
+vision/photos/
+vision/output/
+vision/outputs/
+vision/models/
+vision/weights/
+*.pt
+*.pth
+*.onnx
+*.onnx.json
+*.safetensors
+
+# OS
+.DS_Store
+Thumbs.db

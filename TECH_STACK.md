@@ -18,7 +18,7 @@
 | Apple conventions | expo-symbols, expo-haptics | SF Symbols with spoken labels and light feedback when confirming a hold |
 | Capture | expo-camera, expo-image-picker | Still photo or system photo library. Ask only for permissions needed for the selected action. |
 | Overlay | react-native-svg, react-native-gesture-handler, react-native-reanimated | Polygons, start and finish markers, arrows, pinch and pan |
-| Brand | expo-font, Geist, React Native StyleSheet | Bundle the font and licence. Use #000000, #FFFFFF and #DD2773 in shared tokens. |
+| Brand | expo-font, Geist, React Native StyleSheet | Bundle the font and licence. Put the DESIGN.md colour, type and corner tokens in one shared tokens file. |
 | Local persistence | expo-sqlite, expo-file-system | Store project metadata, holds, edits and attempts in SQLite. Copy photos into persistent app documents and store relative paths. |
 | State | React hooks and useReducer | Keep temporary selection and undo history separate from persisted records. |
 | Tests | jest-expo, React Native Testing Library, pytest | Verify coordinate transforms, selection, persistence and Python output. |

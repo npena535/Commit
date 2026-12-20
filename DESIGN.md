@@ -1,24 +1,32 @@
 # Commit
 ## iPhone design guide · Draft 01
 
-**The wall is the interface.** Give the photo most of the screen. Borrow Wealthsimple’s generous spacing, restrained typography and clear hierarchy. Keep routes in their original colours. The only brand accent belongs to actions and progress.
+**The wall is the interface.** Give the photo most of the screen. Take the visual tone from Searchable (searchable.com): warm off-white surfaces, stone greys, hairline borders instead of shadows, Geist at medium weights with tight tracking, and one vivid accent. Borrow the feel, not their brand: Commit keeps its own pink and wordmark. Keep routes in their original colours. The only brand accent belongs to actions and progress.
 
 ### Visual system
 
 | Token | Value | Use |
 | --- | --- | --- |
-| Ink | #000000 | Primary type, camera surround, dark surfaces |
-| Paper | #FFFFFF | Light surfaces, reverse type, photo outlines |
+| Ink | #0C0A09 | Primary type, selected chips |
+| Night | #0A0A0A | Camera surround, dark screens behind the photo |
+| Paper | #FDFDFD | Sheets and light surfaces |
+| Surface | #F4F1EC | Notes, segmented-control track, tags |
+| Line | #E3E1DD | 1 pt hairline borders and dividers |
+| Text 2 | #57534E | Secondary copy; the only grey allowed on Surface |
+| Text 3 | #79716B | Detail and metadata on Paper only (4.7:1; on Surface it falls to 4.3:1) |
 | Commit | #DD2773 | Primary action, current move badge, selected control |
-| Display | Geist 600, 36/40 pt | Project title or main prompt |
-| Heading | Geist 600, 24/30 pt | Sheet titles |
-| Body | Geist 400, 17/24 pt | Hints and explanations |
-| Action | Geist 600, 17/22 pt | Buttons |
-| Detail | Geist 500, 14/20 pt | Move count and metadata |
+| White | #FFFFFF | Text on pink, photo outlines |
+| Display | Geist 500, 36/40 pt, −0.045 em | Project title or main prompt |
+| Heading | Geist 500, 24/30 pt, −0.035 em | Sheet titles |
+| Body | Geist 400, 17/24 pt, −0.02 em | Hints and explanations |
+| Action | Geist 500, 17/22 pt, −0.02 em | Buttons |
+| Detail | Geist 400, 14/20 pt, −0.02 em | Move count and metadata |
 
-Bundle Geist with its licence. Scale text with iOS settings. Use SF Symbols and native sheets, menus, permission prompts and back gestures. Keep the wordmark simple, set as Commit in Geist Semibold. No gradients, decorative charts or dashboard cards.
+Tracking in React Native is in points: multiply the em value by the font size (Display −1.6, Heading −0.85, Body −0.35). Hierarchy comes from size, colour and space, not bold: nothing in the app UI is heavier than 500. The exceptions are on-photo labels (LH, RH, S, F, move numbers), which stay 700 white on black for legibility.
 
-Use a 4 pt spacing grid, 20 pt screen margins, 12 pt control gaps, 52 pt primary buttons and 14 pt corners. Maintain 44 pt minimum tap areas for controls. Anchor frequent actions above the bottom safe area. Use solid white text on solid pink buttons. Their contrast is approximately 4.55 to 1, so avoid reduced opacity. Use black or white for body text.
+Bundle Geist with its licence. Scale text with iOS settings. Use SF Symbols and native sheets, menus, permission prompts and back gestures. Keep the wordmark simple, set as Commit in Geist Medium with −0.05 em tracking. No gradients, decorative charts or dashboard cards.
+
+Use a 4 pt spacing grid, 20 pt screen margins, 12 pt control gaps, 52 pt primary buttons, 10 pt corners on buttons, chips and notes, and 16 pt corners on sheets. Secondary buttons and chips are Paper with a 1 pt Line border. Status reads as a small tag (4 pt corners): Trying on Surface, Sent in green #166534 on #E7F6EC. Controls floating over the photo are translucent Night with a background blur and a faint white hairline. Maintain 44 pt minimum tap areas for controls. Anchor frequent actions above the bottom safe area. Use solid #FFFFFF text on solid pink buttons. Their contrast is approximately 4.55 to 1, so avoid reduced opacity; Paper on pink is only 4.48 to 1. Use Ink or White for body text.
 
 ### Screen choreography
 

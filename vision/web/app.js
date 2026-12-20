@@ -80,6 +80,7 @@ let current = "scan";
 function show(name) {
   if (current === "beta" && name !== "beta") stopBetaPlayback();
   for (const screen of screens) $(`#screen-${screen}`).hidden = screen !== name;
+  $("#device").dataset.screen = name;
   current = name;
   updateInspector();
 }
@@ -463,6 +464,11 @@ function draftFromProblem(problem) {
   };
 }
 
+/** A draft for labelling: every detected hold starts marked, and the climber fixes the rest. */
+function labelDraft(analysis) {
+  return { ...draftFromProblem(null), name: "Hold labels", holdIds: analysis.holds.map((hold) => hold.id), labelling: true };
+}
+
 function openCheck(problem, draft = null) {
   state.draft = draft || draftFromProblem(problem);
   state.undo = [];
@@ -684,10 +690,16 @@ function renderCheck() {
     showIds: state.view.showIds,
   });
 
-  $("#selectedCount").textContent = `${plural(selected.size, "hold")} selected`;
+  const labelling = Boolean(draft.labelling);
+  $("#selectedCount").textContent = `${plural(selected.size, "hold")} ${labelling ? "marked" : "selected"}`;
   $("#undoButton").disabled = !state.undo.length;
+  $("#screen-check .segmented").hidden = labelling;
+  $("#saveButton").textContent = labelling ? "Download labels" : "Save problem";
   const note = $("#checkNote");
-  if (draft.needsStartFinish && !draft.refined) {
+  if (labelling) {
+    note.textContent = "Labelling every hold. Tap outlines that aren't holds to unmark them, and use Add hold for any it missed. Volumes count.";
+    note.hidden = false;
+  } else if (draft.needsStartFinish && !draft.refined) {
     note.textContent = `Another ${draft.colorLabel || ""} line may share these holds. Mark the start, then the finish, and Commit will keep the holds between them.`;
     note.hidden = false;
   } else if (!draft.refined) {
@@ -726,12 +738,14 @@ function renderCheck() {
       element.addEventListener("click", action);
       return element;
     };
-    item.append(
-      label,
-      button("S", draft.startIds.includes(hold.id), `Start hold ${index + 1}`, () => setEndpoint(hold.id, "start")),
-      button("F", draft.finishIds.includes(hold.id), `Finish hold ${index + 1}`, () => setEndpoint(hold.id, "finish")),
-      button("✕", null, `Remove hold ${index + 1}`, () => toggleMembership(hold.id)),
-    );
+    item.append(label);
+    if (!labelling) {
+      item.append(
+        button("S", draft.startIds.includes(hold.id), `Start hold ${index + 1}`, () => setEndpoint(hold.id, "start")),
+        button("F", draft.finishIds.includes(hold.id), `Finish hold ${index + 1}`, () => setEndpoint(hold.id, "finish")),
+      );
+    }
+    item.append(button("✕", null, `Remove hold ${index + 1}`, () => toggleMembership(hold.id)));
     list.append(item);
   });
   updateInspector();
@@ -764,8 +778,49 @@ async function makeThumbnail(url, boxes) {
   return new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.82));
 }
 
+/** Every hold marked on the photo, for `python -m vision.evaluate --photos`. Coordinates are whole-photo fractions. */
+function labelsDocument(analysis, draft, photoName) {
+  const holds = holdMap([...analysis.holds, ...draft.manualHolds]);
+  const detected = new Set(analysis.holds.map((hold) => hold.id));
+  return {
+    description: `Every hold on ${photoName}${analysis.region ? " inside the framed area" : ""}, marked by hand in the Commit PC prototype. Complete: anything not listed is not a hold.`,
+    photo: photoName,
+    complete: true,
+    image_size: { width: analysis.image.width, height: analysis.image.height },
+    coordinate_space: "normalized",
+    region: analysis.region || null,
+    labelled_from: {
+      model: analysis.model?.id ?? null,
+      detected: analysis.holds.length,
+      unmarked: analysis.holds.filter((hold) => !draft.holdIds.includes(hold.id)).length,
+      added: draft.holdIds.filter((id) => !detected.has(id)).length,
+      labelled_at: new Date().toISOString(),
+    },
+    holds: draft.holdIds.map((id) => {
+      const { bbox, is_volume, polygon } = holds.get(id);
+      return {
+        id,
+        bbox: [bbox.x, bbox.y, bbox.x + bbox.width, bbox.y + bbox.height],
+        is_volume: Boolean(is_volume),
+        ...(polygon ? { polygon } : {}),
+      };
+    }),
+    problems: [],
+  };
+}
+
+function downloadLabels() {
+  const { analysis, draft, photo } = state;
+  download(`${stem(photo.name)}.reference.json`, `${JSON.stringify(labelsDocument(analysis, draft, photo.name), null, 2)}\n`);
+  toast(`Labels saved. Put the file next to ${photo.name} in vision/photos/`);
+}
+
 async function saveDraft() {
   const draft = state.draft;
+  if (draft.labelling) {
+    downloadLabels();
+    return;
+  }
   if (!draft.holdIds.length) {
     toast("Select at least one hold first");
     return;
@@ -1161,10 +1216,13 @@ async function openProjects() {
     const text = document.createElement("span");
     const name = Object.assign(document.createElement("span"), { className: "name", textContent: record.name });
     const date = new Date(record.updated_at).toLocaleDateString(undefined, { day: "numeric", month: "short" });
-    const meta = Object.assign(document.createElement("span"), {
-      className: "meta",
-      textContent: `${projectLine(record)} · ${record.status === "sent" ? "Sent" : "Trying"} · ${date}${record.photo.synthetic ? " · sample" : ""}`,
+    const sent = record.status === "sent";
+    const status = Object.assign(document.createElement("span"), {
+      className: sent ? "status sent" : "status",
+      textContent: sent ? "Sent" : "Trying",
     });
+    const meta = Object.assign(document.createElement("span"), { className: "meta" });
+    meta.append(status, `${projectLine(record)} · ${date}${record.photo.synthetic ? " · sample" : ""}`);
     text.append(name, meta);
     button.append(image, text);
     button.addEventListener("click", () => openProject(record));
@@ -1219,6 +1277,7 @@ function updateInspector() {
   $("#downloadAnalysis").disabled = !analysis;
   $("#downloadAnnotated").disabled = !analysis || onProject;
   $("#downloadReference").disabled = !(onProject ? state.project : state.draft?.holdIds.length);
+  $("#labelButton").disabled = !(state.analysis && state.photo && (current === "pick" || current === "check"));
   $("#rerunButton").disabled = !state.photo;
 }
 
@@ -1328,7 +1387,15 @@ async function initInspector() {
     download(`${stem(name)}.analysis.json`, `${JSON.stringify(analysis, null, 2)}\n`);
   });
   $("#downloadAnnotated").addEventListener("click", downloadAnnotated);
+  $("#labelButton").addEventListener("click", () => {
+    if (!state.analysis || !state.photo) return;
+    openCheck(null, labelDraft(state.analysis));
+  });
   $("#downloadReference").addEventListener("click", () => {
+    if (current === "check" && state.draft?.labelling) {
+      downloadLabels();
+      return;
+    }
     const record = current === "project" || current === "beta" ? state.project : null;
     const analysis = record ? record.analysis : state.analysis;
     const confirmed = record ? record.confirmed : confirmedFromDraft(state.draft);

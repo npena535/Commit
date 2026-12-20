@@ -1,0 +1,11 @@
+# Normalise text files; keep shell scripts LF so Git Bash can run them on Windows.
+* text=auto
+*.sh text eol=lf
+
+# Binary assets
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.heic binary
+*.woff2 binary
+*.onnx binary

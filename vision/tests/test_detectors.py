@@ -223,3 +223,71 @@ def test_onnx_detector_feeds_the_pipeline(tmp_path) -> None:
     assert result["model"]["score_semantics"] == "probability"
     assert [hold["is_volume"] for hold in result["holds"]] == [False, True]
     assert result["holds"][0]["color"]["label"] == "red"
+
+
+# ---------- scoring a folder of labelled photos
+
+
+def test_a_folder_of_labelled_photos_is_scored_with_review_images(tmp_path) -> None:
+    """Synthetic only: the --photos path end to end, including a framed reference and a partial one."""
+    from vision.evaluate import evaluate_folder, find_labelled_photos, format_table, main
+
+    image, truth = make_synthetic_wall()
+    width, height = image.size
+    image.save(tmp_path / "wall.jpg", quality=95)
+    complete = {
+        "photo": "wall.jpg",
+        "complete": True,
+        "image_size": {"width": width, "height": height},
+        "coordinate_space": "normalized",
+        "region": None,
+        "holds": [
+            {**hold, "bbox": [hold["bbox"][0] / width, hold["bbox"][1] / height, hold["bbox"][2] / width, hold["bbox"][3] / height]}
+            for hold in truth["holds"]
+        ],
+        "problems": [],
+    }
+    (tmp_path / "wall.reference.json").write_text(json.dumps(complete))
+    # The same photo under another name, labelled for one framed area and only partly.
+    image.save(tmp_path / "framed.png")
+    region = {"x": 0.0, "y": 0.5, "width": 1.0, "height": 0.5}
+    lower = [hold for hold in complete["holds"] if hold["bbox"][1] >= 0.5 and not hold["is_volume"]][:3]
+    partial = {**complete, "photo": "framed.png", "complete": False, "region": region, "holds": lower}
+    (tmp_path / "framed.reference.json").write_text(json.dumps(partial))
+
+    assert [photo.name for photo, _ in find_labelled_photos(tmp_path)] == ["framed.png", "wall.jpg"]
+    result = evaluate_folder(tmp_path, "classical", out=tmp_path / "out")
+    framed, whole = result["photos"]
+    assert whole["reference_complete"] and whole["precision"] >= 0.9 and whole["recall"] >= 0.9
+    assert not framed["reference_complete"] and framed["recall"] == 1.0
+    assert framed["predicted_holds"] < whole["predicted_holds"], "the framed photo is analysed inside its region only"
+    # Precision only counts complete references; recall counts every marked hold.
+    assert result["total"]["precision"] == whole["precision"]
+    assert result["total"]["complete_references"] == 1
+    assert (tmp_path / "out" / "wall.review.png").is_file() and (tmp_path / "out" / "framed.analysis.json").is_file()
+    table = format_table(result)
+    assert "wall.jpg" in table and "framed.png" in table.splitlines()[1]
+    assert table.splitlines()[1].split()[4] == "-", "no precision for a partial reference"
+
+    (tmp_path / "lonely.reference.json").write_text(json.dumps({**complete, "photo": "missing.jpg"}))
+    assert main(["--photos", str(tmp_path), "--detector", "classical"]) == 2
+
+
+def test_evaluate_lists_what_was_extra_and_what_was_missed() -> None:
+    analysis = {
+        "image": {"width": 100, "height": 100},
+        "holds": [
+            {"id": "h1", "bbox": {"x": 0.1, "y": 0.1, "width": 0.1, "height": 0.1}},
+            {"id": "h2", "bbox": {"x": 0.5, "y": 0.5, "width": 0.1, "height": 0.1}},
+        ],
+        "problems": [],
+    }
+    reference = {
+        "complete": True,
+        "coordinate_space": "normalized",
+        "holds": [{"id": "r1", "bbox": [0.1, 0.1, 0.2, 0.2]}, {"id": "r2", "bbox": [0.8, 0.8, 0.9, 0.9]}],
+    }
+    report = evaluate(analysis, reference)
+    assert report["reference_complete"] is True
+    assert report["extra_hold_ids"] == ["h2"] and report["missed_reference_ids"] == ["r2"]
+    assert (report["precision"], report["recall"]) == (0.5, 0.5)
