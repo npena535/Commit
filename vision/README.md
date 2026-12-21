@@ -350,6 +350,8 @@ vision/.venv/Scripts/python.exe -m vision.evaluate \
   --reference vision/photos/wall.reference.json
 ```
 
+**From the iPhone app.** Problems marked on the phone work as references too. In the app, open a problem's ⋯ menu and choose **Export problem (JSON)**, then **Share photo**. Put both files in one folder; they share a name, such as `V3-crimps.problem.json` and `V3-crimps.jpg`. Then score the folder with `--photos`. The export's `reference` block is read and the rest is ignored, so each phone problem counts as a one-problem reference. On 20 Dec 2026 an export of the synthetic wall's purple problem, made by the app's export code under Jest (not on a phone), was scored this way with `--detector classical`: 7 of 7 marked holds matched. That shows the files pair up and parse; it says nothing about real walls.
+
 A hold counts as matched when the boxes overlap at IoU ≥ 0.3, which you can change with `--iou`. For each reference problem, *corrections* = missing holds + extra holds in the best-matching proposal. The PRD gate is that at least 80% of clear single-colour problems need ≤ 2 corrections.
 
 ## Tests

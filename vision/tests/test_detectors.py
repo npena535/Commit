@@ -273,6 +273,43 @@ def test_a_folder_of_labelled_photos_is_scored_with_review_images(tmp_path) -> N
     assert main(["--photos", str(tmp_path), "--detector", "classical"]) == 2
 
 
+def test_a_problem_exported_from_the_phone_works_as_a_reference(tmp_path) -> None:
+    """Synthetic only: the iPhone app's `commit.saved-problem` export carries a one-problem reference."""
+    from vision.evaluate import evaluate_folder, find_labelled_photos, load_reference
+
+    image, truth = make_synthetic_wall()
+    width, height = image.size
+    image.save(tmp_path / "IMG_0001.jpg", quality=95)
+    marked = [hold for hold in truth["holds"] if not hold["is_volume"]][:4]
+    exported = {
+        "format": "commit.saved-problem",
+        "format_version": 1,
+        "name": "Purple · left",
+        "reference": {
+            "photo": "IMG_0001.jpg",
+            "complete": False,
+            "region": None,
+            "image_size": {"width": width, "height": height},
+            "coordinate_space": "normalized",
+            "holds": [
+                {"id": hold["id"], "bbox": [hold["bbox"][0] / width, hold["bbox"][1] / height, hold["bbox"][2] / width, hold["bbox"][3] / height], "is_volume": False}
+                for hold in marked
+            ],
+            "problems": [{"id": "purple-left", "hold_ids": [hold["id"] for hold in marked]}],
+        },
+    }
+    (tmp_path / "Purple-left.problem.json").write_text(json.dumps(exported))
+    assert load_reference(tmp_path / "Purple-left.problem.json")["photo"] == "IMG_0001.jpg"
+    assert [photo.name for photo, _ in find_labelled_photos(tmp_path)] == ["IMG_0001.jpg"]
+    result = evaluate_folder(tmp_path, "classical")
+    (row,) = result["photos"]
+    assert not row["reference_complete"] and row["recall"] == 1.0
+
+    (tmp_path / "broken.problem.json").write_text(json.dumps({"format": "commit.saved-problem"}))
+    with pytest.raises(ValueError, match="no reference block"):
+        load_reference(tmp_path / "broken.problem.json")
+
+
 def test_evaluate_lists_what_was_extra_and_what_was_missed() -> None:
     analysis = {
         "image": {"width": 100, "height": 100},

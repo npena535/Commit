@@ -124,14 +124,30 @@ def evaluate(analysis: dict[str, Any], reference: dict[str, Any], iou_threshold:
     }
 
 
+REFERENCE_SUFFIXES = (".reference.json", ".problem.json")
+
+
+def load_reference(path: Path) -> dict[str, Any]:
+    """A reference file, or a problem exported from the iPhone app (``commit.saved-problem``), which
+    carries its reference marks in a ``reference`` block."""
+    document = json.loads(path.read_text(encoding="utf-8"))
+    if document.get("format") == "commit.saved-problem":
+        if not isinstance(document.get("reference"), dict):
+            raise ValueError(f"{path.name}: this exported problem has no reference block; export it again from the app")
+        return document["reference"]
+    return document
+
+
 def find_labelled_photos(folder: Path) -> list[tuple[Path, Path]]:
-    """Every ``(photo, reference)`` pair in a folder: ``NAME.reference.json`` beside ``NAME.jpg`` (or the
-    photo the reference names)."""
+    """Every ``(photo, reference)`` pair in a folder: ``NAME.reference.json`` (from the PC prototype) or
+    ``NAME.problem.json`` (exported from the iPhone app) beside ``NAME.jpg``, or the photo it names."""
     pairs = []
-    for reference_path in sorted(folder.glob("*.reference.json")):
-        reference = json.loads(reference_path.read_text(encoding="utf-8"))
+    references = sorted(path for suffix in REFERENCE_SUFFIXES for path in folder.glob(f"*{suffix}"))
+    for reference_path in references:
+        reference = load_reference(reference_path)
         named = reference.get("photo")
-        stem = reference_path.name[: -len(".reference.json")]
+        suffix = next(item for item in REFERENCE_SUFFIXES if reference_path.name.endswith(item))
+        stem = reference_path.name[: -len(suffix)]
         candidates = ([folder / Path(named).name] if named else []) + [folder / f"{stem}{suffix}" for suffix in PHOTO_SUFFIXES]
         photo = next((path for path in candidates if path.is_file()), None)
         if photo is None:
@@ -191,11 +207,11 @@ def evaluate_folder(
 
     pairs = find_labelled_photos(folder)
     if not pairs:
-        raise ValueError(f"no NAME.reference.json files in {folder}")
+        raise ValueError(f"no NAME.reference.json or NAME.problem.json files in {folder}")
     detector = create_detector(detector_name, sensitivity=sensitivity)
     rows = []
     for photo_path, reference_path in pairs:
-        reference = json.loads(reference_path.read_text(encoding="utf-8"))
+        reference = load_reference(reference_path)
         upright = load_upright_image(photo_path)
         started = time.perf_counter()
         analysis = analyse_array(np.asarray(upright), detector=detector, region=parse_region(reference.get("region")))
@@ -252,7 +268,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Score an analysis, or a detector on a folder of labelled photos.")
     parser.add_argument("--analysis", type=Path)
     parser.add_argument("--reference", type=Path)
-    parser.add_argument("--photos", type=Path, help="folder of photos, each with NAME.reference.json beside it")
+    parser.add_argument("--photos", type=Path, help="folder of photos, each with NAME.reference.json or NAME.problem.json beside it")
     parser.add_argument("--detector", default="sam", help="with --photos: sam or classical (default sam)")
     parser.add_argument("--sensitivity", default="medium", choices=("low", "medium", "high"))
     parser.add_argument("--out", type=Path, help="with --photos: write each analysis and a review image here")
@@ -274,7 +290,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         report = evaluate(
             json.loads(arguments.analysis.read_text(encoding="utf-8")),
-            json.loads(arguments.reference.read_text(encoding="utf-8")),
+            load_reference(arguments.reference),
             arguments.iou,
         )
     except (OSError, ValueError, KeyError) as error:

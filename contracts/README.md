@@ -1,6 +1,6 @@
 # Contracts
 
-Versioned data shared by `vision/` (Python) and the future `mobile/` app (TypeScript).
+Versioned data shared by `vision/` (Python) and the `mobile/` app (TypeScript).
 
 | File | What it is |
 | --- | --- |
@@ -24,11 +24,11 @@ For TypeScript types later, generate from the schema (for example with `json-sch
 - `needs_start_finish: true` means ask for the start and finish before trusting membership. `POST /api/refine` narrows the proposal once they are known.
 - Hold IDs are stable for the same photo, detector, settings and frame only. Saved corrections refer to the snapshot they were made on.
 - `region` is where the climber framed the problem. Holds outside it were not looked for. Open the photo zoomed to it.
-- Suggested beta is not part of this contract yet. The PC prototype computes it on the device from the confirmed holds (`vision/web/js/beta.js`) and does not save it.
+- Suggested beta is not part of the analysis contract. It is computed on the device from the confirmed holds: by `vision/web/js/beta.js` in the PC prototype, and by its TypeScript port `mobile/src/beta/planner.ts` in the app. The app saves only the beta the climber keeps or records (see below).
 
 ## Saved problem (prototype format)
 
-The PC prototype stores, and exports through **Export JSON**:
+The PC prototype stores this, and exports it through **Export JSON**. The iPhone app exports the same format from **Export problem (JSON)**, with its climbing history added:
 
 ```json
 {
@@ -46,11 +46,37 @@ The PC prototype stores, and exports through **Export JSON**:
     "start_hold_ids": ["hold-030"],
     "finish_hold_ids": ["hold-004"],
     "manual_holds": [{ "id": "manual-001", "bbox": { "x": 0.4, "y": 0.1, "width": 0.03, "height": 0.02 } }],
-    "wall_style": "overhang"
+    "wall_style": "overhang",
+    "top_out": false
   },
   "edits": [{ "op": "remove_hold", "hold_id": "hold-011", "at": "2026-12-15T21:00:00Z" }],
   "reference": { "…": "same holds in evaluate.py reference format" }
 }
 ```
 
-This maps directly onto SQLite tables for the app: `projects`, `analysis_snapshots`, `confirmed_holds`, `edits`.
+- `confirmed.top_out` is optional. When it is missing, read it as `false`. Setting it adds a `set_top_out` edit.
+- `reference` is a one-problem reference with `complete: false`, so `vision.evaluate` scores recall and corrections, not precision. Pass the whole export to `--reference`, or put `NAME.problem.json` in a `--photos` folder. From the app, `reference.photo` is the file name that **Share photo** gives the upright JPEG, so the two files pair up.
+- App exports also carry:
+
+  | Field | Contents |
+  | --- | --- |
+  | `exported_from` | `"commit-mobile"` |
+  | `version` | Number of the current version |
+  | `attempts` | Outcome, difficulty, last hold, note, version climbed |
+  | `notes` | Notes on the problem |
+  | `cues` | Cue id, the hold and difficulty it answered, and feedback: `helped`, `no`, `skipped` or `null` |
+  | `my_beta` | `null`, or the climber's kept or recorded sequence |
+
+  `my_beta` has `source` (`suggested` or `climber`), `reach` and `version_id`. Its `states` is a list of `{LH, RH, LF, RF}` hold ids, where a foot may be `null` (smearing).
+
+The app stores all of this in SQLite (`mobile/src/db/migrations.ts`):
+
+| Table | Contents |
+| --- | --- |
+| `projects` | Name, status and photo |
+| `analysis_snapshots` | The analysis document exactly as received |
+| `problem_versions` | `confirmed` (including `top_out`) and `edits`. Every correction adds a new version. |
+| `attempts` | Each attempt, linked to the version climbed |
+| `notes` | Notes on the problem |
+| `cues` | Each cue shown and whether it helped |
+| `betas` | One saved beta per problem |

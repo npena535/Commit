@@ -2,7 +2,7 @@
 
 An iPhone app for reading indoor bouldering problems and practising moves.
 
-This starter contains the product brief, visual system and first engineering assignment. The local vision prototype is in `vision/`; the mobile app still needs implementation.
+This repository contains the product brief, visual system, the local vision prototype in `vision/` and the iPhone app in `mobile/` (Milestone 1: capture, correction, projects, attempts and notes).
 
 ## Try the vision prototype on your PC
 
@@ -12,7 +12,13 @@ In Git Bash, from the project folder:
 ./demo.sh
 ```
 
-It sets up the Python environment if needed, starts the local server and opens the browser. Setup, the CLI, tests, results and limitations are in [vision/README.md](vision/README.md). The analysis contract shared with the future app is in [contracts/](contracts/README.md).
+It sets up the Python environment if needed, starts the local server and opens the browser. Setup, the CLI, tests, results and limitations are in [vision/README.md](vision/README.md). The analysis contract shared with the app is in [contracts/](contracts/README.md).
+
+## Try the app on your iPhone
+
+The app saves problems from wall photos and logs attempts and notes. After a fall it gives a cue to try; it also gives hints on request, steps through a suggested beta, and records your own beta. Everything stays on the phone except photos you choose to analyse.
+
+Run `./demo.sh --lan` in one Git Bash terminal, and `cd mobile && npx expo start` in another. Then scan the QR code with the iPhone Camera to open the app in Expo Go. Details, checks and what is not yet verified on a device are in [mobile/README.md](mobile/README.md).
 
 ## Start with Claude Code
 
